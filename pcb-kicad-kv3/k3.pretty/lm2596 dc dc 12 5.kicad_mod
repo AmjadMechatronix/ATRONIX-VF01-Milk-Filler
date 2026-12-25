@@ -1,0 +1,96 @@
+(footprint "lm2596 dc dc"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "U3"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b7e167b5-3239-4ed9-9244-cd0dd2a34aa9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "LM2596 adjustable module 5V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "addfc0fd-bed3-4751-b645-3ca4eca0bfe6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0a42377d-7f04-4b90-857c-2e368445f079")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cf0ba665-2ffd-476b-ba0c-7e4b8f24bf73")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at -8 19)
+		(size 2.6 2.6)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "35ca06fa-8f0e-426e-9e2c-5f30cdea8ce7")
+	)
+	(pad "2" thru_hole circle
+		(at 8 19)
+		(size 2.6 2.6)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "419cde5f-7330-44fb-85c4-b4b1d89d5090")
+	)
+	(pad "3" thru_hole circle
+		(at -8 -19)
+		(size 2.6 2.6)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "eb764908-eb87-47c9-8a84-f7b3d6b413f1")
+	)
+	(pad "4" thru_hole circle
+		(at 8 -19)
+		(size 2.6 2.6)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "aaf3ca38-a32b-4f22-8961-7c83d0f026f7")
+	)
+	(embedded_fonts no)
+	(model "C:/Users/kareem/Desktop/العلفي المضخة/SmartMilk KiCad 30/models/LM2596_module_assembly.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

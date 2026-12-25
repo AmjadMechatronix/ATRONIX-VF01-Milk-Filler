@@ -1,0 +1,1421 @@
+[
+  {
+    "timestamp": "2026-12-04 04:54:43",
+    "fw_version": "7.1",
+    "tag": "v7.1",
+    "message": "ATRONIX VF-01 Pro v7.1: Flow-sensor-free time metering, POT->GPIO34, TFT cold-boot/20MHz fix, OK+BACK hard reset, UI rework (ui_menu/ui_dcfg split)\n\n- app_core: PIN_FLOW disabled (-1) and POT moved to GPIO34 per wiring table; meter forced to TIME mode in default_cfg/normalize and in both pour paths; flow IRQ only registered when a pin exists.\n- Screen: SPI 32MHz -> 20MHz, TFT held in reset during Wi-Fi bring-up (main.py), tft_drv.hw_init() re-initializes at 4MHz then restores full speed, INVOFF+NORON added; header, splash, screensaver, pour and result screens reworked.\n- RAM: menu moved to ui_menu.py and settings schema to ui_dcfg.py, both loaded on demand and unloaded; theme LUT cache cleared on settings enter/exit.\n- Safety: OK+BACK held 500ms stops the pump and performs a hard reset; boot-failure retry counter in RTC memory, cleared on a successful boot.\n- Build: tools/atronox_sync.py now passes relative module names to mpy-cross, which removes the absolute build path embedded in every .mpy (~56 bytes each).\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+    "summary": {
+      "total_files": 84,
+      "added": [
+        "ATRONIX_Wiring_Table.xlsx",
+        "scratch/build_flash_v71.py",
+        "scratch/flash_v71.py",
+        "ui_dcfg.mpy",
+        "ui_dcfg.py",
+        "ui_menu.mpy",
+        "ui_menu.py"
+      ],
+      "modified": [
+        ".gitignore",
+        "admin_api.mpy",
+        "admin_ext.mpy",
+        "admin_ota.mpy",
+        "admin_ota.py",
+        "api_ops.mpy",
+        "app_core.mpy",
+        "app_core.py",
+        "ar_pack.bin",
+        "cfg_util.mpy",
+        "cfg_util.py",
+        "lb_cip_due.bin",
+        "lb_kp_rng.bin",
+        "lb_no_bot.bin",
+        "lb_u_wake.bin",
+        "main.py",
+        "net_setup.mpy",
+        "net_web.mpy",
+        "ops_log.mpy",
+        "tft_drv.mpy",
+        "tft_drv.py",
+        "tools/atronox_sync.py",
+        "ui_a.mpy",
+        "ui_a.py",
+        "ui_b.mpy",
+        "ui_c.mpy",
+        "ui_d.mpy",
+        "ui_d.py",
+        "ui_e.mpy",
+        "ui_e.py",
+        "ui_f.mpy",
+        "ui_idle.mpy",
+        "ui_idle.py",
+        "ui_m.mpy",
+        "ui_screens.mpy",
+        "ui_screens.py",
+        "ui_set.mpy",
+        "ui_set.py",
+        "ui_w.mpy"
+      ],
+      "removed": []
+    },
+    "files": {
+      ".gitignore": {
+        "sha256": "40b16df8c0550379570e406fd585739a5db37c5472585018c7eff261884cfb5e",
+        "size": 193
+      },
+      "ATRONIX_Wiring_Table.xlsx": {
+        "sha256": "39760a576441587563af9d8e08a6ad075ce6668397d975170e2cc1a27f681019",
+        "size": 14856
+      },
+      "BRAND_IDENTITY.md": {
+        "sha256": "b1cd28ffc52a99311b374aabf716fd8e971321b68164fe2d45c78ddd6da9a4e1",
+        "size": 3304
+      },
+      "GUIDE_AR.md": {
+        "sha256": "498dede94fe0713e9141e6d41f685b8453238a1cd866f930a6cade27ba718a5a",
+        "size": 4726
+      },
+      "PROMPT_SmartMilk_Continue_AR.md": {
+        "sha256": "a5dc3907e297dc6d762063f92ec2f7445b97505269e85febce3d143d348b8354",
+        "size": 12995
+      },
+      "PROMPT_SmartMilk_Fix_Now_AR.md": {
+        "sha256": "5c28eca66411ba2224d521e40c6bee4aa7afca5f89068d9658bad4ba567f5aea",
+        "size": 11158
+      },
+      "PROMPT_SmartMilk_Production_AR.md": {
+        "sha256": "03846c28e1b45b8e24a3b1bc5d8207150daee72f9499d6ab8e9a75b545e0aa3d",
+        "size": 12412
+      },
+      "README.md": {
+        "sha256": "9bd9a89b3d50e9ecfb9ecc3f8be456c86ec37bf10d820441166359535443f060",
+        "size": 5244
+      },
+      "README_SmartMilk.md": {
+        "sha256": "f267412d7bede6f901cf8d6af7a38847459d987757bfe9e58f5a2e0bca02cf70",
+        "size": 2927
+      },
+      "README_SmartMilk_v6_1.md": {
+        "sha256": "a63ef81067c6f2ebef8a23e1073704b732ec97c76c8fa4de9f4e080693b97516",
+        "size": 4597
+      },
+      "README_v6_4.md": {
+        "sha256": "13bdfedb9df90fb56b26e3b2c2d3f02b25fb36644e17668e42131f7275d62c94",
+        "size": 4806
+      },
+      "SmartMilk_Pro_v5.py": {
+        "sha256": "851087587e8b9d2b22d1e710b6d76c710faece5f28a93cea52726885b4be1273",
+        "size": 99236
+      },
+      "SmartMilk_v6_1_stable.py": {
+        "sha256": "1b91a03f27c268a6b9832fcd54b1d3d534bcb17e4a7b861c1af9518e026a36c3",
+        "size": 58979
+      },
+      "admin.html": {
+        "sha256": "37b908055a687eadf3263eb0b346027687b436c0ca3b1c483a68bc3d1b38ce07",
+        "size": 39231
+      },
+      "admin.html.gz": {
+        "sha256": "388c7e9d76243f774800ead5555ce8f3ab6d643d62e00e1009c272585481f5b7",
+        "size": 13110
+      },
+      "admin_api.mpy": {
+        "sha256": "6a36ccb5b862fce287af7e1e21c79d6c1f7bbbb544dbc9415eb3a09ac168838a",
+        "size": 3613
+      },
+      "admin_api.py": {
+        "sha256": "d32fd134f42970bc070d91c9b0529c9ceecffd6f796fbc0ebde7b57f1158d694",
+        "size": 5876
+      },
+      "admin_ext.mpy": {
+        "sha256": "b7d42b5d7edb640b2affe58e86b618b07d02610720cb543f15bae3db3a351de3",
+        "size": 3863
+      },
+      "admin_ext.py": {
+        "sha256": "da33374b00e230f8325df875f2a8fa48b38dfbc2969d47eb88a03c10d95c3b90",
+        "size": 6607
+      },
+      "admin_ota.mpy": {
+        "sha256": "3279e9eff79ee53dc3397f772a409c6e6efbd2651f425cff9629decee95517ea",
+        "size": 4052
+      },
+      "admin_ota.py": {
+        "sha256": "c088291d4848b9af6583073dc8bd7a967b592a0c8f2f2706f006363ce09c1419",
+        "size": 7782
+      },
+      "api_ops.mpy": {
+        "sha256": "28299c2868af89f7636bb2904e2c5d316bd0097985786a925a15e12ed389b91a",
+        "size": 4183
+      },
+      "api_ops.py": {
+        "sha256": "17b6ebfcf47d50d73db7321108347d2e8cb18c6a356b37dab13f96071b2f204b",
+        "size": 8555
+      },
+      "app_core.mpy": {
+        "sha256": "c19ca64c392ad591a3df7e26183976c6e65d22ed7d0289fc4f938ed1e7e8e3fe",
+        "size": 23607
+      },
+      "app_core.py": {
+        "sha256": "de9cf131c0321dee4244069ff9a3f44f2fc8b355e00769bcfc496707f1eb44da",
+        "size": 59585
+      },
+      "ar_pack.bin": {
+        "sha256": "4fac3926f3e4efc18ef131d47ed5086335b792580e3de54e000a0eb83a2cc12c",
+        "size": 37633
+      },
+      "assets.bin": {
+        "sha256": "0ad616e43d42647c062e6c48c65ff58177916cd052da5b831c1ffc72cfa538aa",
+        "size": 40821
+      },
+      "bottle_profiler.py": {
+        "sha256": "14e3d5c77b96f0b93ecd32456278bfa442c2c6dbff1686817290224322a7537d",
+        "size": 9797
+      },
+      "cfg_util.mpy": {
+        "sha256": "40ac3f23ae6be3dc84faaac96a6bcab424aa14b7024b0cb2ede7fe7a5dcf1a9e",
+        "size": 5314
+      },
+      "cfg_util.py": {
+        "sha256": "8db63a1655a2ffb93e33b82a675023593b65b89b66e7be14723e85fe0672e873",
+        "size": 10615
+      },
+      "flow_calibration_master.py": {
+        "sha256": "a60bceb23cbd692e4d839317b2eb028c497ef37bfeb0a6da71c04923d6e4dbc0",
+        "size": 18335
+      },
+      "flow_tool.py": {
+        "sha256": "4485b1f5af53485f3b513c554536e4b9e8cff202c656dd1e771abf444c84a9ef",
+        "size": 16402
+      },
+      "lb_a_ico.bin": {
+        "sha256": "ea4b71cd2000b3b805d67a796c4261a096473bfa93f8fcede6c4ec4b4f528ce6",
+        "size": 76
+      },
+      "lb_a_logo.bin": {
+        "sha256": "b224f6cbca12263895e2cefde5346510b744d8f15113241ed1caaef46ba61ba4",
+        "size": 652
+      },
+      "lb_cip_due.bin": {
+        "sha256": "205349558e2608437dd373bb12ecffd9b867bfc7b2c16c726ddfeb0d92578b8f",
+        "size": 349
+      },
+      "lb_kp_rng.bin": {
+        "sha256": "3a92138957b65b4ef06aaea899716fa86237245e1c8fcaf6d2076c0d6ed8bb41",
+        "size": 395
+      },
+      "lb_no_bot.bin": {
+        "sha256": "dabf8b7f2d76840a373240cdf7f771398032f437528c1f6f2ecb858c4ac8856e",
+        "size": 257
+      },
+      "lb_u_wake.bin": {
+        "sha256": "bc3ee4d1529902ca188dc72781e2967eb7848b29baac8c7bb26f10b9a6e0f880",
+        "size": 372
+      },
+      "main.py": {
+        "sha256": "4ea70981d03c30f4a053f2760605cec842a1ebdbc010b186a38a1e1cae3a6695",
+        "size": 2850
+      },
+      "mpy.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "net_setup.mpy": {
+        "sha256": "fe0786c03921c2643e4b28bc57665fede0396d6849088e5bd4bf4e9d1d0f7032",
+        "size": 4075
+      },
+      "net_setup.py": {
+        "sha256": "ca9ba5ca036338b2b67e42e16c061b450b7f647b02f43667597bca4ae75a0118",
+        "size": 8714
+      },
+      "net_web.mpy": {
+        "sha256": "1645cfb98889c194b8ffaa2da23f19424f8550285f18325c21d4171e5981d340",
+        "size": 6937
+      },
+      "net_web.py": {
+        "sha256": "53679b97c4e7f25c3d7ae483ecc6708ceb55be7e8d445a9c16bc7bdfe03b2b7f",
+        "size": 13534
+      },
+      "ops_log.mpy": {
+        "sha256": "383b316371e778d1f456b21bbd5bc2e055378e383dae663af11abc57eae0a4dc",
+        "size": 1788
+      },
+      "ops_log.py": {
+        "sha256": "6e5b2a784c4ed52f1185e35868535f7d16781a5fb3caaec2ed8d1bad14a4352e",
+        "size": 3318
+      },
+      "pro_milk_dispenser.py": {
+        "sha256": "b7b596e1ca0c6af8a1d2e098e7f4906cabed365420d36b94cb918b930596dff8",
+        "size": 14122
+      },
+      "scratch/build_flash_v71.py": {
+        "sha256": "5633f833d1f0c86a5e6c5156d41ac1fafcfcfde54f22972490b69f5e2bbb48d7",
+        "size": 7193
+      },
+      "scratch/flash_v71.py": {
+        "sha256": "a9ef6ff1f342e8278c98b26638a7db553487e8fd340801a1992cf2e0d6de464a",
+        "size": 3924
+      },
+      "smart_bottle_manager.py": {
+        "sha256": "95e7bbd398d1467a54b6944363af549ebe078ad6b25783d4e26af622bae80aa1",
+        "size": 12953
+      },
+      "test_flow_simple.py": {
+        "sha256": "d688117286273440f10d90e756987cd26fcd24ff4cf405b6b500268e981d76cf",
+        "size": 1475
+      },
+      "tft_drv.mpy": {
+        "sha256": "f9127905a294f3826cd71c2fa8053920ba8b1a5f74fab6743b4df728a3876e27",
+        "size": 9351
+      },
+      "tft_drv.py": {
+        "sha256": "67554b3f34244edbafafd3050634dccac38ce6ab0121aec9daeca50def718011",
+        "size": 23378
+      },
+      "tools/atronox_sync.py": {
+        "sha256": "f0215c778dbcb57d64884e4ed924b97d0995bb1ed657da10c933359efe1dedb4",
+        "size": 14805
+      },
+      "tools/live_blow_test.py": {
+        "sha256": "04bf4d241c6e80b4a54f87420c5e778e5037c22f96d4bc9a6d9059a684976d41",
+        "size": 2520
+      },
+      "tools/serial_tool.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "tools/test_sensor_auto.py": {
+        "sha256": "7cf8383b945fffe8784416270d06c1acc422cd145ccf4465dd8e51c69bb7357b",
+        "size": 2713
+      },
+      "tools/wifi_deploy.py": {
+        "sha256": "bfa6e9db8fb1f237cf617f6dd265470e889b73a113c7137d524bfd4452ef3526",
+        "size": 4794
+      },
+      "ui_a.mpy": {
+        "sha256": "239742008c399f840d597ede42ca5e8e81d425efffa777fb2787f92381d144b2",
+        "size": 3310
+      },
+      "ui_a.py": {
+        "sha256": "cc156dceae841f639b677f31a7ad65f5c8466e59375545cb9e0324936ba71022",
+        "size": 6790
+      },
+      "ui_b.mpy": {
+        "sha256": "3a053fed6fc418ce135680f3e2265c042a84434d3198ad7458a67ff316e36e5c",
+        "size": 5192
+      },
+      "ui_b.py": {
+        "sha256": "c918e6279a341535040c541590b89e49dba94d1450e4401fe0ef5a85081c8dec",
+        "size": 9673
+      },
+      "ui_c.mpy": {
+        "sha256": "7e93ec26b2395a13a69028f147eb82f4b648d8b41d330cbaf0679f1b4d5503cb",
+        "size": 2046
+      },
+      "ui_c.py": {
+        "sha256": "5ec8e6f3cb39e9c7ad56b59e81cb956149b12bbf5531391b88a811561661fa37",
+        "size": 3426
+      },
+      "ui_d.mpy": {
+        "sha256": "5c1c983434cdc6e32f8603bd786f1ecbf6cb21db2c733c5c22fdb341d45067db",
+        "size": 4789
+      },
+      "ui_d.py": {
+        "sha256": "5e176498877b34e116db02fa3175539a9cb44a3769b625480eccb8d15343be68",
+        "size": 9058
+      },
+      "ui_dcfg.mpy": {
+        "sha256": "88f61f06a4f0be39ccb644a2d2218f6929cee24c0da97370893abc02f056f6ca",
+        "size": 2303
+      },
+      "ui_dcfg.py": {
+        "sha256": "a2adc7a8b5cea1e1fe769a2f89819a5cf916036afb213a2509b793d8a9adfa15",
+        "size": 3120
+      },
+      "ui_e.mpy": {
+        "sha256": "a8236338f848c5337916d02a68d4c9e65c208962ff085eaf813ffe8ad685bd46",
+        "size": 7427
+      },
+      "ui_e.py": {
+        "sha256": "3eb38365229937e0328126136219cf69b54ec61be67735438f6417913e7ff7c1",
+        "size": 14427
+      },
+      "ui_f.mpy": {
+        "sha256": "9845acac2d41216a2c7e7a32ea71767a35705061fe48ca8e598f1630c94c5374",
+        "size": 2191
+      },
+      "ui_f.py": {
+        "sha256": "beddd28b32963858635fe4fd044d3190044be45771f48fe08e5ebf2ca88e352f",
+        "size": 3757
+      },
+      "ui_idle.mpy": {
+        "sha256": "d8597454c9e648165d41a1f504edfa367e35a30f88917bcf53aa3c1f621c4e7b",
+        "size": 5836
+      },
+      "ui_idle.py": {
+        "sha256": "b163eb516c71735a7a3707c114a601d24cebd9870b3c3b4a2f2156963480d233",
+        "size": 10690
+      },
+      "ui_m.mpy": {
+        "sha256": "8cad0bc4e0b449f9a17f366ef699e77c4c816db7b3d247d2ea6101479543c722",
+        "size": 2727
+      },
+      "ui_m.py": {
+        "sha256": "97b2cef1adaac0e9fb821138b7601b51619a3e908b4473ed8e95be47bafb7597",
+        "size": 4597
+      },
+      "ui_menu.mpy": {
+        "sha256": "c209cf729738e0c088af9e61df61e4d5e86af0e9a7853ddd2de1a73299edfc12",
+        "size": 2443
+      },
+      "ui_menu.py": {
+        "sha256": "e68cc5d8f0486f176c4d56296251b6277d8487dd2a2ade8ef19ab7a9b25491a3",
+        "size": 4304
+      },
+      "ui_screens.mpy": {
+        "sha256": "76f6e2711375aea3285b19c3e924dbbfb3f2ec08d9bebba12f85e98c0f5d86bd",
+        "size": 9653
+      },
+      "ui_screens.py": {
+        "sha256": "7d85439f34ce812123826824afa0e1b23d3e89d815316dc8ee9d8cb405370416",
+        "size": 20008
+      },
+      "ui_set.mpy": {
+        "sha256": "9d5ab997f2901fe72afb9a9bd87b8d4f8c2d6616889694217e910d9372650690",
+        "size": 4780
+      },
+      "ui_set.py": {
+        "sha256": "412590fd8c2f7ef83b40c3bbfd1983acf5942e8f55cd294d2b7fc037e38f2d86",
+        "size": 8243
+      },
+      "ui_w.mpy": {
+        "sha256": "71a895af6902d09867b6edfb698c3fe309831f46ac1f43f14a33329c199de97e",
+        "size": 4604
+      },
+      "ui_w.py": {
+        "sha256": "f8740d1a1bc9addfb7466de06325d296e2a82e67dec81a8406fc01ac8d769a08",
+        "size": 9092
+      }
+    }
+  },
+  {
+    "timestamp": "2026-11-26 07:40:30",
+    "fw_version": "7.0",
+    "tag": "v7.0",
+    "message": "ATRONIX VF-01 Pro v7.0.1: Fix theme switch OOM/flicker/IDF leak via _BMIdx, _ARIdx, ui_m split & deferred redraw",
+    "summary": {
+      "total_files": 77,
+      "added": [
+        "ui_m.mpy",
+        "ui_m.py"
+      ],
+      "modified": [
+        "admin_api.mpy",
+        "admin_api.py",
+        "admin_ota.mpy",
+        "admin_ota.py",
+        "api_ops.mpy",
+        "api_ops.py",
+        "app_core.mpy",
+        "app_core.py",
+        "tft_drv.mpy",
+        "tft_drv.py",
+        "tools/atronox_sync.py",
+        "ui_a.mpy",
+        "ui_a.py",
+        "ui_d.mpy",
+        "ui_d.py",
+        "ui_idle.mpy",
+        "ui_idle.py",
+        "ui_screens.mpy",
+        "ui_screens.py",
+        "ui_set.mpy",
+        "ui_set.py"
+      ],
+      "removed": []
+    },
+    "files": {
+      ".gitignore": {
+        "sha256": "7a83ffa28fb9075055b4c0161295d1eb9ff62c988baff2ed8f56913908ec9a00",
+        "size": 120
+      },
+      "BRAND_IDENTITY.md": {
+        "sha256": "b1cd28ffc52a99311b374aabf716fd8e971321b68164fe2d45c78ddd6da9a4e1",
+        "size": 3304
+      },
+      "GUIDE_AR.md": {
+        "sha256": "498dede94fe0713e9141e6d41f685b8453238a1cd866f930a6cade27ba718a5a",
+        "size": 4726
+      },
+      "PROMPT_SmartMilk_Continue_AR.md": {
+        "sha256": "a5dc3907e297dc6d762063f92ec2f7445b97505269e85febce3d143d348b8354",
+        "size": 12995
+      },
+      "PROMPT_SmartMilk_Fix_Now_AR.md": {
+        "sha256": "5c28eca66411ba2224d521e40c6bee4aa7afca5f89068d9658bad4ba567f5aea",
+        "size": 11158
+      },
+      "PROMPT_SmartMilk_Production_AR.md": {
+        "sha256": "03846c28e1b45b8e24a3b1bc5d8207150daee72f9499d6ab8e9a75b545e0aa3d",
+        "size": 12412
+      },
+      "README.md": {
+        "sha256": "9bd9a89b3d50e9ecfb9ecc3f8be456c86ec37bf10d820441166359535443f060",
+        "size": 5244
+      },
+      "README_SmartMilk.md": {
+        "sha256": "f267412d7bede6f901cf8d6af7a38847459d987757bfe9e58f5a2e0bca02cf70",
+        "size": 2927
+      },
+      "README_SmartMilk_v6_1.md": {
+        "sha256": "a63ef81067c6f2ebef8a23e1073704b732ec97c76c8fa4de9f4e080693b97516",
+        "size": 4597
+      },
+      "README_v6_4.md": {
+        "sha256": "13bdfedb9df90fb56b26e3b2c2d3f02b25fb36644e17668e42131f7275d62c94",
+        "size": 4806
+      },
+      "SmartMilk_Pro_v5.py": {
+        "sha256": "851087587e8b9d2b22d1e710b6d76c710faece5f28a93cea52726885b4be1273",
+        "size": 99236
+      },
+      "SmartMilk_v6_1_stable.py": {
+        "sha256": "1b91a03f27c268a6b9832fcd54b1d3d534bcb17e4a7b861c1af9518e026a36c3",
+        "size": 58979
+      },
+      "admin.html": {
+        "sha256": "37b908055a687eadf3263eb0b346027687b436c0ca3b1c483a68bc3d1b38ce07",
+        "size": 39231
+      },
+      "admin.html.gz": {
+        "sha256": "388c7e9d76243f774800ead5555ce8f3ab6d643d62e00e1009c272585481f5b7",
+        "size": 13110
+      },
+      "admin_api.mpy": {
+        "sha256": "01bf0f5e02a4905d75fb9ff8451f3707d53944396a56f96eede0df89dcdf7ad6",
+        "size": 3670
+      },
+      "admin_api.py": {
+        "sha256": "d32fd134f42970bc070d91c9b0529c9ceecffd6f796fbc0ebde7b57f1158d694",
+        "size": 5876
+      },
+      "admin_ext.mpy": {
+        "sha256": "2d7e91867948e69e749874270f641b3a43e6987ab128246eddc65c869e3e36ca",
+        "size": 3920
+      },
+      "admin_ext.py": {
+        "sha256": "da33374b00e230f8325df875f2a8fa48b38dfbc2969d47eb88a03c10d95c3b90",
+        "size": 6607
+      },
+      "admin_ota.mpy": {
+        "sha256": "d8378ed46a619dac41cef368263d3a268c66cc80b8fe4a583e33389930735337",
+        "size": 4089
+      },
+      "admin_ota.py": {
+        "sha256": "c632bdce493aa3eee6bbb0e31fa4404ebb2cba1fa2a5f4e7577b96638b4edab2",
+        "size": 7760
+      },
+      "api_ops.mpy": {
+        "sha256": "a1a80163bc8c9f8ed3cecfbe27810407c45249636b31f9f33b809e6348a11962",
+        "size": 4240
+      },
+      "api_ops.py": {
+        "sha256": "17b6ebfcf47d50d73db7321108347d2e8cb18c6a356b37dab13f96071b2f204b",
+        "size": 8555
+      },
+      "app_core.mpy": {
+        "sha256": "e6389f680540735252895af92468b68e77222839fd3e014c5fd8febbea9a592f",
+        "size": 22957
+      },
+      "app_core.py": {
+        "sha256": "f818f9c7814e776451450b252fece6473ecac64e5da486264a19e44d122ced66",
+        "size": 57327
+      },
+      "ar_pack.bin": {
+        "sha256": "b0657dd4f994b238a3b94bde6a105d2195a00eaa6ed766c4a00a26c84e1ef6a5",
+        "size": 42371
+      },
+      "assets.bin": {
+        "sha256": "0ad616e43d42647c062e6c48c65ff58177916cd052da5b831c1ffc72cfa538aa",
+        "size": 40821
+      },
+      "bottle_profiler.py": {
+        "sha256": "14e3d5c77b96f0b93ecd32456278bfa442c2c6dbff1686817290224322a7537d",
+        "size": 9797
+      },
+      "cfg_util.mpy": {
+        "sha256": "8e410ee5bc41effa7bde7879cd3ba491b0999c4b8e6b9ff27faa418741e9d4b9",
+        "size": 5315
+      },
+      "cfg_util.py": {
+        "sha256": "1dbb5ba5143c03f988e1f08978c02b4232cd9f2bcaf6bec3b0d48106a9829c5f",
+        "size": 10533
+      },
+      "flow_calibration_master.py": {
+        "sha256": "a60bceb23cbd692e4d839317b2eb028c497ef37bfeb0a6da71c04923d6e4dbc0",
+        "size": 18335
+      },
+      "flow_tool.py": {
+        "sha256": "4485b1f5af53485f3b513c554536e4b9e8cff202c656dd1e771abf444c84a9ef",
+        "size": 16402
+      },
+      "lb_a_ico.bin": {
+        "sha256": "ea4b71cd2000b3b805d67a796c4261a096473bfa93f8fcede6c4ec4b4f528ce6",
+        "size": 76
+      },
+      "lb_a_logo.bin": {
+        "sha256": "b224f6cbca12263895e2cefde5346510b744d8f15113241ed1caaef46ba61ba4",
+        "size": 652
+      },
+      "lb_cip_due.bin": {
+        "sha256": "f2d2262ef763aad6a8258dae34a3e0b9445d14255da67fcac811fb51ae65c263",
+        "size": 378
+      },
+      "lb_kp_rng.bin": {
+        "sha256": "a56a1a2662ae4004ced669ea7702be8b55dd9a1680b67604c89e14d5034f0e6a",
+        "size": 422
+      },
+      "lb_no_bot.bin": {
+        "sha256": "6c2d1902d04b7439f5dc008ea498611cd920de76f208026bbbf0b5045a95c3e0",
+        "size": 290
+      },
+      "lb_u_wake.bin": {
+        "sha256": "96c5795b2908799ec4d96be276921e18f4f3412f6e20e770ac05fd9ea7f85f92",
+        "size": 422
+      },
+      "main.py": {
+        "sha256": "6f16fd7fa21afad6a2e8d28af757730e23eeb129a0024cdc22510e7490f308a0",
+        "size": 2099
+      },
+      "mpy.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "net_setup.mpy": {
+        "sha256": "dbad4afae1bd64c270901ac9533f5adf31008201d0b258a8476382ebdabfe309",
+        "size": 4132
+      },
+      "net_setup.py": {
+        "sha256": "ca9ba5ca036338b2b67e42e16c061b450b7f647b02f43667597bca4ae75a0118",
+        "size": 8714
+      },
+      "net_web.mpy": {
+        "sha256": "b4e7b2888b8b515e79a5de29c91acdc4c548e71f137b872276fc9a3570ae56db",
+        "size": 6994
+      },
+      "net_web.py": {
+        "sha256": "53679b97c4e7f25c3d7ae483ecc6708ceb55be7e8d445a9c16bc7bdfe03b2b7f",
+        "size": 13534
+      },
+      "ops_log.mpy": {
+        "sha256": "1703cb9cbe2ae2e08533aa5e8465f3b8a3e3113d9f1c043843875457e6d43179",
+        "size": 1845
+      },
+      "ops_log.py": {
+        "sha256": "6e5b2a784c4ed52f1185e35868535f7d16781a5fb3caaec2ed8d1bad14a4352e",
+        "size": 3318
+      },
+      "pro_milk_dispenser.py": {
+        "sha256": "b7b596e1ca0c6af8a1d2e098e7f4906cabed365420d36b94cb918b930596dff8",
+        "size": 14122
+      },
+      "smart_bottle_manager.py": {
+        "sha256": "95e7bbd398d1467a54b6944363af549ebe078ad6b25783d4e26af622bae80aa1",
+        "size": 12953
+      },
+      "test_flow_simple.py": {
+        "sha256": "d688117286273440f10d90e756987cd26fcd24ff4cf405b6b500268e981d76cf",
+        "size": 1475
+      },
+      "tft_drv.mpy": {
+        "sha256": "46ae32b0b41f70520104e893489339e7eba32d0d682c1c7d5e1e6f843469c7fe",
+        "size": 9158
+      },
+      "tft_drv.py": {
+        "sha256": "cadc5601eb9b11a7d740871601a41fdd365214a56a192d12d1b34bfe2f59b995",
+        "size": 22740
+      },
+      "tools/atronox_sync.py": {
+        "sha256": "616ef8ade1ae38835f39cdff16a351b865cf5477b79c8e20c64c937f23d41384",
+        "size": 14573
+      },
+      "tools/live_blow_test.py": {
+        "sha256": "04bf4d241c6e80b4a54f87420c5e778e5037c22f96d4bc9a6d9059a684976d41",
+        "size": 2520
+      },
+      "tools/serial_tool.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "tools/test_sensor_auto.py": {
+        "sha256": "7cf8383b945fffe8784416270d06c1acc422cd145ccf4465dd8e51c69bb7357b",
+        "size": 2713
+      },
+      "tools/wifi_deploy.py": {
+        "sha256": "bfa6e9db8fb1f237cf617f6dd265470e889b73a113c7137d524bfd4452ef3526",
+        "size": 4794
+      },
+      "ui_a.mpy": {
+        "sha256": "3b0edd0cbebbd3cde4a0d7b4894bfa23809fcfa2debce76d87a8434f5d5d97fb",
+        "size": 5675
+      },
+      "ui_a.py": {
+        "sha256": "d20cbd3386ed23e9159303837f49bbe5cc27a72db600bba3ad9f8cf27d0ebe70",
+        "size": 11022
+      },
+      "ui_b.mpy": {
+        "sha256": "0aadf04125884e63b48addc2257736e871c14b403136db48e6f0019b74500e9b",
+        "size": 5248
+      },
+      "ui_b.py": {
+        "sha256": "c918e6279a341535040c541590b89e49dba94d1450e4401fe0ef5a85081c8dec",
+        "size": 9673
+      },
+      "ui_c.mpy": {
+        "sha256": "ab5cbbe3583b7f581d971ed85032561128efa1d8f400a308c2a955a9424e115a",
+        "size": 2102
+      },
+      "ui_c.py": {
+        "sha256": "5ec8e6f3cb39e9c7ad56b59e81cb956149b12bbf5531391b88a811561661fa37",
+        "size": 3426
+      },
+      "ui_d.mpy": {
+        "sha256": "74f435900db221f209896be7f7708091e7a06a82fd908fd7648f576022fec9a2",
+        "size": 6886
+      },
+      "ui_d.py": {
+        "sha256": "d0885e4f5a43f5afdb1e1475f2529b4b783abcbddbcfab7b0a9f948640fcf8f2",
+        "size": 11608
+      },
+      "ui_e.mpy": {
+        "sha256": "e5747bea852b49599dbf19278c1344fbe5b7efc611080f1857e75aad999b7a9d",
+        "size": 7452
+      },
+      "ui_e.py": {
+        "sha256": "0de5b98013ef563bd13542cf26b372a62ffe226f635ca3ce474d84e1e3c0de3d",
+        "size": 14371
+      },
+      "ui_f.mpy": {
+        "sha256": "611e8cc0c9a5df864ae8bbf271ec8305eb8352f9caf5ba87bc3061fc701d67c6",
+        "size": 2247
+      },
+      "ui_f.py": {
+        "sha256": "beddd28b32963858635fe4fd044d3190044be45771f48fe08e5ebf2ca88e352f",
+        "size": 3757
+      },
+      "ui_idle.mpy": {
+        "sha256": "14eff66f0a0bcf7e3f97dd6dd4f342f35675287a12e459d413109849a643e36a",
+        "size": 3736
+      },
+      "ui_idle.py": {
+        "sha256": "0e54f41cd502948e6eea183fef1e793aabe5147489567811844a139dbcbe85f2",
+        "size": 6503
+      },
+      "ui_m.mpy": {
+        "sha256": "99fcbaa68c67b97bcc0fb89420996678f883d478d04c9d9c63b466e735124545",
+        "size": 2783
+      },
+      "ui_m.py": {
+        "sha256": "97b2cef1adaac0e9fb821138b7601b51619a3e908b4473ed8e95be47bafb7597",
+        "size": 4597
+      },
+      "ui_screens.mpy": {
+        "sha256": "c8e340ad95cd5d6cfee49cb382b265822a4fe885bae0e9eb1b4256fdf1b0b2f0",
+        "size": 9843
+      },
+      "ui_screens.py": {
+        "sha256": "9f08a7c5dfd05ee210d33f5e0fc97d1bf40bc0f5452bec78c346d477109aa662",
+        "size": 20253
+      },
+      "ui_set.mpy": {
+        "sha256": "9641826de280b6bdf252bab54b67dd4ab2aa000f1964e4c8b3dfcf07fdb389b5",
+        "size": 4802
+      },
+      "ui_set.py": {
+        "sha256": "6fe702f33d922cdb832f696ed4301ee510f3d7870e1a91ef753c4182fbda7d3e",
+        "size": 8198
+      },
+      "ui_w.mpy": {
+        "sha256": "e6eddb7dca459b6f1dcd666eee9e81e6e8668f8365c36da772c37786c1e99a26",
+        "size": 4660
+      },
+      "ui_w.py": {
+        "sha256": "f8740d1a1bc9addfb7466de06325d296e2a82e67dec81a8406fc01ac8d769a08",
+        "size": 9092
+      }
+    }
+  },
+  {
+    "timestamp": "2026-11-26 07:14:47",
+    "fw_version": "7.0",
+    "tag": "v7.0",
+    "message": "ATRONIX VF-01 Pro v7.0 Enterprise: Full safety, physics, Z-Report, Arabic HMI, modular RAM & SHA-256 OTA",
+    "summary": {
+      "total_files": 75,
+      "added": [
+        "admin_ext.mpy",
+        "admin_ext.py",
+        "admin_ota.mpy",
+        "admin_ota.py",
+        "api_ops.mpy",
+        "api_ops.py",
+        "ar_pack.bin",
+        "lb_cip_due.bin",
+        "lb_kp_rng.bin",
+        "lb_no_bot.bin",
+        "lb_u_wake.bin",
+        "ops_log.mpy",
+        "ops_log.py",
+        "ui_f.mpy",
+        "ui_f.py",
+        "ui_idle.mpy",
+        "ui_idle.py"
+      ],
+      "modified": [
+        ".gitignore",
+        "BRAND_IDENTITY.md",
+        "README.md",
+        "admin.html",
+        "admin.html.gz",
+        "admin_api.mpy",
+        "admin_api.py",
+        "app_core.mpy",
+        "app_core.py",
+        "cfg_util.mpy",
+        "cfg_util.py",
+        "main.py",
+        "net_setup.mpy",
+        "net_setup.py",
+        "net_web.mpy",
+        "net_web.py",
+        "tft_drv.mpy",
+        "tft_drv.py",
+        "tools/atronox_sync.py",
+        "tools/wifi_deploy.py",
+        "ui_a.mpy",
+        "ui_a.py",
+        "ui_b.mpy",
+        "ui_b.py",
+        "ui_c.mpy",
+        "ui_c.py",
+        "ui_d.mpy",
+        "ui_d.py",
+        "ui_e.mpy",
+        "ui_e.py",
+        "ui_screens.mpy",
+        "ui_screens.py",
+        "ui_set.mpy",
+        "ui_set.py",
+        "ui_w.mpy",
+        "ui_w.py"
+      ],
+      "removed": []
+    },
+    "files": {
+      ".gitignore": {
+        "sha256": "7a83ffa28fb9075055b4c0161295d1eb9ff62c988baff2ed8f56913908ec9a00",
+        "size": 120
+      },
+      "BRAND_IDENTITY.md": {
+        "sha256": "b1cd28ffc52a99311b374aabf716fd8e971321b68164fe2d45c78ddd6da9a4e1",
+        "size": 3304
+      },
+      "GUIDE_AR.md": {
+        "sha256": "498dede94fe0713e9141e6d41f685b8453238a1cd866f930a6cade27ba718a5a",
+        "size": 4726
+      },
+      "PROMPT_SmartMilk_Continue_AR.md": {
+        "sha256": "a5dc3907e297dc6d762063f92ec2f7445b97505269e85febce3d143d348b8354",
+        "size": 12995
+      },
+      "PROMPT_SmartMilk_Fix_Now_AR.md": {
+        "sha256": "5c28eca66411ba2224d521e40c6bee4aa7afca5f89068d9658bad4ba567f5aea",
+        "size": 11158
+      },
+      "PROMPT_SmartMilk_Production_AR.md": {
+        "sha256": "03846c28e1b45b8e24a3b1bc5d8207150daee72f9499d6ab8e9a75b545e0aa3d",
+        "size": 12412
+      },
+      "README.md": {
+        "sha256": "9bd9a89b3d50e9ecfb9ecc3f8be456c86ec37bf10d820441166359535443f060",
+        "size": 5244
+      },
+      "README_SmartMilk.md": {
+        "sha256": "f267412d7bede6f901cf8d6af7a38847459d987757bfe9e58f5a2e0bca02cf70",
+        "size": 2927
+      },
+      "README_SmartMilk_v6_1.md": {
+        "sha256": "a63ef81067c6f2ebef8a23e1073704b732ec97c76c8fa4de9f4e080693b97516",
+        "size": 4597
+      },
+      "README_v6_4.md": {
+        "sha256": "13bdfedb9df90fb56b26e3b2c2d3f02b25fb36644e17668e42131f7275d62c94",
+        "size": 4806
+      },
+      "SmartMilk_Pro_v5.py": {
+        "sha256": "851087587e8b9d2b22d1e710b6d76c710faece5f28a93cea52726885b4be1273",
+        "size": 99236
+      },
+      "SmartMilk_v6_1_stable.py": {
+        "sha256": "1b91a03f27c268a6b9832fcd54b1d3d534bcb17e4a7b861c1af9518e026a36c3",
+        "size": 58979
+      },
+      "admin.html": {
+        "sha256": "37b908055a687eadf3263eb0b346027687b436c0ca3b1c483a68bc3d1b38ce07",
+        "size": 39231
+      },
+      "admin.html.gz": {
+        "sha256": "388c7e9d76243f774800ead5555ce8f3ab6d643d62e00e1009c272585481f5b7",
+        "size": 13110
+      },
+      "admin_api.mpy": {
+        "sha256": "1eccfd97ec94fcc4b6fd1833c96127466a6628f4c342c9fc171cbb6df9b835c2",
+        "size": 3580
+      },
+      "admin_api.py": {
+        "sha256": "0426c797645980a4f4e90f2692108e92d86759dd06639c06c92bfce08f1d9ab2",
+        "size": 5727
+      },
+      "admin_ext.mpy": {
+        "sha256": "2d7e91867948e69e749874270f641b3a43e6987ab128246eddc65c869e3e36ca",
+        "size": 3920
+      },
+      "admin_ext.py": {
+        "sha256": "da33374b00e230f8325df875f2a8fa48b38dfbc2969d47eb88a03c10d95c3b90",
+        "size": 6607
+      },
+      "admin_ota.mpy": {
+        "sha256": "385ca9ac619161d424aff0a68b07bd0da147acb922acd340d24f592faf13ac2f",
+        "size": 4082
+      },
+      "admin_ota.py": {
+        "sha256": "eaefc5ddf7f98a3ad305078ad54e45ab96f75e843b1d6684eb3857fb67fd484a",
+        "size": 7752
+      },
+      "api_ops.mpy": {
+        "sha256": "0f3e129d2a9e1bf8f970e9d89c687b233e60590334833542b666435369889fb7",
+        "size": 4248
+      },
+      "api_ops.py": {
+        "sha256": "4fe88fe0c83373a1092942a4d262d093d7cf7464d595192d1e4f1fb1d9448fe5",
+        "size": 8584
+      },
+      "app_core.mpy": {
+        "sha256": "ab3ebbf267661a969477df0f805d3a3cfde0bddeb0ca29b03e05c6da1d3a023b",
+        "size": 22853
+      },
+      "app_core.py": {
+        "sha256": "9ab340b60e5265af0df6be99fefe9f3470eb998354e586393a0a31819636fa91",
+        "size": 56975
+      },
+      "ar_pack.bin": {
+        "sha256": "b0657dd4f994b238a3b94bde6a105d2195a00eaa6ed766c4a00a26c84e1ef6a5",
+        "size": 42371
+      },
+      "assets.bin": {
+        "sha256": "0ad616e43d42647c062e6c48c65ff58177916cd052da5b831c1ffc72cfa538aa",
+        "size": 40821
+      },
+      "bottle_profiler.py": {
+        "sha256": "14e3d5c77b96f0b93ecd32456278bfa442c2c6dbff1686817290224322a7537d",
+        "size": 9797
+      },
+      "cfg_util.mpy": {
+        "sha256": "8e410ee5bc41effa7bde7879cd3ba491b0999c4b8e6b9ff27faa418741e9d4b9",
+        "size": 5315
+      },
+      "cfg_util.py": {
+        "sha256": "1dbb5ba5143c03f988e1f08978c02b4232cd9f2bcaf6bec3b0d48106a9829c5f",
+        "size": 10533
+      },
+      "flow_calibration_master.py": {
+        "sha256": "a60bceb23cbd692e4d839317b2eb028c497ef37bfeb0a6da71c04923d6e4dbc0",
+        "size": 18335
+      },
+      "flow_tool.py": {
+        "sha256": "4485b1f5af53485f3b513c554536e4b9e8cff202c656dd1e771abf444c84a9ef",
+        "size": 16402
+      },
+      "lb_a_ico.bin": {
+        "sha256": "ea4b71cd2000b3b805d67a796c4261a096473bfa93f8fcede6c4ec4b4f528ce6",
+        "size": 76
+      },
+      "lb_a_logo.bin": {
+        "sha256": "b224f6cbca12263895e2cefde5346510b744d8f15113241ed1caaef46ba61ba4",
+        "size": 652
+      },
+      "lb_cip_due.bin": {
+        "sha256": "f2d2262ef763aad6a8258dae34a3e0b9445d14255da67fcac811fb51ae65c263",
+        "size": 378
+      },
+      "lb_kp_rng.bin": {
+        "sha256": "a56a1a2662ae4004ced669ea7702be8b55dd9a1680b67604c89e14d5034f0e6a",
+        "size": 422
+      },
+      "lb_no_bot.bin": {
+        "sha256": "6c2d1902d04b7439f5dc008ea498611cd920de76f208026bbbf0b5045a95c3e0",
+        "size": 290
+      },
+      "lb_u_wake.bin": {
+        "sha256": "96c5795b2908799ec4d96be276921e18f4f3412f6e20e770ac05fd9ea7f85f92",
+        "size": 422
+      },
+      "main.py": {
+        "sha256": "6f16fd7fa21afad6a2e8d28af757730e23eeb129a0024cdc22510e7490f308a0",
+        "size": 2099
+      },
+      "mpy.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "net_setup.mpy": {
+        "sha256": "dbad4afae1bd64c270901ac9533f5adf31008201d0b258a8476382ebdabfe309",
+        "size": 4132
+      },
+      "net_setup.py": {
+        "sha256": "ca9ba5ca036338b2b67e42e16c061b450b7f647b02f43667597bca4ae75a0118",
+        "size": 8714
+      },
+      "net_web.mpy": {
+        "sha256": "b4e7b2888b8b515e79a5de29c91acdc4c548e71f137b872276fc9a3570ae56db",
+        "size": 6994
+      },
+      "net_web.py": {
+        "sha256": "53679b97c4e7f25c3d7ae483ecc6708ceb55be7e8d445a9c16bc7bdfe03b2b7f",
+        "size": 13534
+      },
+      "ops_log.mpy": {
+        "sha256": "1703cb9cbe2ae2e08533aa5e8465f3b8a3e3113d9f1c043843875457e6d43179",
+        "size": 1845
+      },
+      "ops_log.py": {
+        "sha256": "6e5b2a784c4ed52f1185e35868535f7d16781a5fb3caaec2ed8d1bad14a4352e",
+        "size": 3318
+      },
+      "pro_milk_dispenser.py": {
+        "sha256": "b7b596e1ca0c6af8a1d2e098e7f4906cabed365420d36b94cb918b930596dff8",
+        "size": 14122
+      },
+      "smart_bottle_manager.py": {
+        "sha256": "95e7bbd398d1467a54b6944363af549ebe078ad6b25783d4e26af622bae80aa1",
+        "size": 12953
+      },
+      "test_flow_simple.py": {
+        "sha256": "d688117286273440f10d90e756987cd26fcd24ff4cf405b6b500268e981d76cf",
+        "size": 1475
+      },
+      "tft_drv.mpy": {
+        "sha256": "676f642e6527d86d570fce11406b0949274ae385f3986e53fdcc74a15cb70d93",
+        "size": 8240
+      },
+      "tft_drv.py": {
+        "sha256": "656545a9d856a0f1bf3cf4e1da1a6732e05f692c80c16c6ddc979e399705383d",
+        "size": 20417
+      },
+      "tools/atronox_sync.py": {
+        "sha256": "9244cd5eb23f0e13e3b5c1d7b1c5bebe8cf296cf400bd9674af7c3fe7fdae80f",
+        "size": 14558
+      },
+      "tools/live_blow_test.py": {
+        "sha256": "04bf4d241c6e80b4a54f87420c5e778e5037c22f96d4bc9a6d9059a684976d41",
+        "size": 2520
+      },
+      "tools/serial_tool.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "tools/test_sensor_auto.py": {
+        "sha256": "7cf8383b945fffe8784416270d06c1acc422cd145ccf4465dd8e51c69bb7357b",
+        "size": 2713
+      },
+      "tools/wifi_deploy.py": {
+        "sha256": "bfa6e9db8fb1f237cf617f6dd265470e889b73a113c7137d524bfd4452ef3526",
+        "size": 4794
+      },
+      "ui_a.mpy": {
+        "sha256": "7a0456c172de009c6e3dced8150fcbf486ebbf7cd1449c828b9d5c4aff5c41df",
+        "size": 8011
+      },
+      "ui_a.py": {
+        "sha256": "a8470c7df461588c1ba5bb00732e0f8c044c7ef2cde0d43babf01eca5b361dea",
+        "size": 15400
+      },
+      "ui_b.mpy": {
+        "sha256": "0aadf04125884e63b48addc2257736e871c14b403136db48e6f0019b74500e9b",
+        "size": 5248
+      },
+      "ui_b.py": {
+        "sha256": "c918e6279a341535040c541590b89e49dba94d1450e4401fe0ef5a85081c8dec",
+        "size": 9673
+      },
+      "ui_c.mpy": {
+        "sha256": "ab5cbbe3583b7f581d971ed85032561128efa1d8f400a308c2a955a9424e115a",
+        "size": 2102
+      },
+      "ui_c.py": {
+        "sha256": "5ec8e6f3cb39e9c7ad56b59e81cb956149b12bbf5531391b88a811561661fa37",
+        "size": 3426
+      },
+      "ui_d.mpy": {
+        "sha256": "2cf4aa13fd2751d0b1536b8b9dd5fae48d01defdd8f36b866a284f3fb648f496",
+        "size": 6471
+      },
+      "ui_d.py": {
+        "sha256": "d6a4dcdcc8673c1bbbbfc2e9c9bd498f9cac261ddcfed10dde32fd348b9de7bb",
+        "size": 10786
+      },
+      "ui_e.mpy": {
+        "sha256": "e5747bea852b49599dbf19278c1344fbe5b7efc611080f1857e75aad999b7a9d",
+        "size": 7452
+      },
+      "ui_e.py": {
+        "sha256": "0de5b98013ef563bd13542cf26b372a62ffe226f635ca3ce474d84e1e3c0de3d",
+        "size": 14371
+      },
+      "ui_f.mpy": {
+        "sha256": "611e8cc0c9a5df864ae8bbf271ec8305eb8352f9caf5ba87bc3061fc701d67c6",
+        "size": 2247
+      },
+      "ui_f.py": {
+        "sha256": "beddd28b32963858635fe4fd044d3190044be45771f48fe08e5ebf2ca88e352f",
+        "size": 3757
+      },
+      "ui_idle.mpy": {
+        "sha256": "6433614d8d866099579b6420fc95480dbb60a26a9913ff0424ee8a4b991b162f",
+        "size": 4862
+      },
+      "ui_idle.py": {
+        "sha256": "e6edaef4692e1a8916490e6812eecd791454a89adbe2c723178a5954ba3bd200",
+        "size": 8939
+      },
+      "ui_screens.mpy": {
+        "sha256": "aee6d07843918e6bf8a72c344f8dae10ec35005888f42f08139fe220ba7c3e10",
+        "size": 9367
+      },
+      "ui_screens.py": {
+        "sha256": "e49b8eedb301c09d0b7cb7a08261ffb1caf10e97caca8c21c0502dc6f6a83a77",
+        "size": 19196
+      },
+      "ui_set.mpy": {
+        "sha256": "ffddd6a74487572986a12f482843fad344aeb2d261b766b4661de1e5ab38fd11",
+        "size": 4399
+      },
+      "ui_set.py": {
+        "sha256": "16f9d0be3dc3e3fd65cabc8f7d1c6bf60a4feef3b4eb5b95afc10be96c5d2278",
+        "size": 7325
+      },
+      "ui_w.mpy": {
+        "sha256": "e6eddb7dca459b6f1dcd666eee9e81e6e8668f8365c36da772c37786c1e99a26",
+        "size": 4660
+      },
+      "ui_w.py": {
+        "sha256": "f8740d1a1bc9addfb7466de06325d296e2a82e67dec81a8406fc01ac8d769a08",
+        "size": 9092
+      }
+    }
+  },
+  {
+    "timestamp": "2026-11-26 06:20:37",
+    "fw_version": "6.4",
+    "tag": "v6.4",
+    "message": "ATRONIX VF-01 Pro v6.4: Official identity + full TFT settings + Wi-Fi OTA",
+    "summary": {
+      "total_files": 58,
+      "added": [
+        ".gitignore",
+        "BRAND_IDENTITY.md",
+        "GUIDE_AR.md",
+        "PROMPT_SmartMilk_Continue_AR.md",
+        "PROMPT_SmartMilk_Fix_Now_AR.md",
+        "PROMPT_SmartMilk_Production_AR.md",
+        "README.md",
+        "README_SmartMilk.md",
+        "README_SmartMilk_v6_1.md",
+        "README_v6_4.md",
+        "SmartMilk_Pro_v5.py",
+        "SmartMilk_v6_1_stable.py",
+        "admin.html",
+        "admin.html.gz",
+        "admin_api.mpy",
+        "admin_api.py",
+        "app_core.mpy",
+        "app_core.py",
+        "assets.bin",
+        "bottle_profiler.py",
+        "cfg_util.mpy",
+        "cfg_util.py",
+        "flow_calibration_master.py",
+        "flow_tool.py",
+        "lb_a_ico.bin",
+        "lb_a_logo.bin",
+        "main.py",
+        "mpy.py",
+        "net_setup.mpy",
+        "net_setup.py",
+        "net_web.mpy",
+        "net_web.py",
+        "pro_milk_dispenser.py",
+        "smart_bottle_manager.py",
+        "test_flow_simple.py",
+        "tft_drv.mpy",
+        "tft_drv.py",
+        "tools/atronox_sync.py",
+        "tools/live_blow_test.py",
+        "tools/serial_tool.py",
+        "tools/test_sensor_auto.py",
+        "tools/wifi_deploy.py",
+        "ui_a.mpy",
+        "ui_a.py",
+        "ui_b.mpy",
+        "ui_b.py",
+        "ui_c.mpy",
+        "ui_c.py",
+        "ui_d.mpy",
+        "ui_d.py",
+        "ui_e.mpy",
+        "ui_e.py",
+        "ui_screens.mpy",
+        "ui_screens.py",
+        "ui_set.mpy",
+        "ui_set.py",
+        "ui_w.mpy",
+        "ui_w.py"
+      ],
+      "modified": [],
+      "removed": []
+    },
+    "files": {
+      ".gitignore": {
+        "sha256": "3e9c0d106fa51e0c10cb1c8b68bdbcc244cc7952f3ea4ec44ff5320644c57b07",
+        "size": 89
+      },
+      "BRAND_IDENTITY.md": {
+        "sha256": "3e50a76061f69d7422c24cbcfdfd6dbdafb49fe04b08824c46419eb4326ad84b",
+        "size": 2774
+      },
+      "GUIDE_AR.md": {
+        "sha256": "498dede94fe0713e9141e6d41f685b8453238a1cd866f930a6cade27ba718a5a",
+        "size": 4726
+      },
+      "PROMPT_SmartMilk_Continue_AR.md": {
+        "sha256": "a5dc3907e297dc6d762063f92ec2f7445b97505269e85febce3d143d348b8354",
+        "size": 12995
+      },
+      "PROMPT_SmartMilk_Fix_Now_AR.md": {
+        "sha256": "5c28eca66411ba2224d521e40c6bee4aa7afca5f89068d9658bad4ba567f5aea",
+        "size": 11158
+      },
+      "PROMPT_SmartMilk_Production_AR.md": {
+        "sha256": "03846c28e1b45b8e24a3b1bc5d8207150daee72f9499d6ab8e9a75b545e0aa3d",
+        "size": 12412
+      },
+      "README.md": {
+        "sha256": "ef48ae1b762b914489cbd23d53adf57fc3147d70758ce940c8782c907d2d591c",
+        "size": 6148
+      },
+      "README_SmartMilk.md": {
+        "sha256": "f267412d7bede6f901cf8d6af7a38847459d987757bfe9e58f5a2e0bca02cf70",
+        "size": 2927
+      },
+      "README_SmartMilk_v6_1.md": {
+        "sha256": "a63ef81067c6f2ebef8a23e1073704b732ec97c76c8fa4de9f4e080693b97516",
+        "size": 4597
+      },
+      "README_v6_4.md": {
+        "sha256": "13bdfedb9df90fb56b26e3b2c2d3f02b25fb36644e17668e42131f7275d62c94",
+        "size": 4806
+      },
+      "SmartMilk_Pro_v5.py": {
+        "sha256": "851087587e8b9d2b22d1e710b6d76c710faece5f28a93cea52726885b4be1273",
+        "size": 99236
+      },
+      "SmartMilk_v6_1_stable.py": {
+        "sha256": "1b91a03f27c268a6b9832fcd54b1d3d534bcb17e4a7b861c1af9518e026a36c3",
+        "size": 58979
+      },
+      "admin.html": {
+        "sha256": "80c8e06c4be4b7b5340ce7b21917ad1a455c1efcd211daa95cb4ed474f533ae0",
+        "size": 33241
+      },
+      "admin.html.gz": {
+        "sha256": "073fe1a67743eb3726aff7b1a479f067613a0d9b1530fa97d552b24ff8cf0635",
+        "size": 11344
+      },
+      "admin_api.mpy": {
+        "sha256": "25f1c5780c5821d7e0ccb9036a97ff1a4a32fb1ca7a3b139fede2f6c38ef79e2",
+        "size": 7209
+      },
+      "admin_api.py": {
+        "sha256": "7a0bc906d45ebbc41f2aab03939add961154e3e8a5e3148d119686e79675aabb",
+        "size": 14640
+      },
+      "app_core.mpy": {
+        "sha256": "938846fd037a14595b54231971e0cca730b1b48937cfc4221eccf231b86de596",
+        "size": 22304
+      },
+      "app_core.py": {
+        "sha256": "e978cadd1f3a581961ea74c2c93462701ec2e669a66699fd1f7e5c941d51399f",
+        "size": 59355
+      },
+      "assets.bin": {
+        "sha256": "0ad616e43d42647c062e6c48c65ff58177916cd052da5b831c1ffc72cfa538aa",
+        "size": 40821
+      },
+      "bottle_profiler.py": {
+        "sha256": "14e3d5c77b96f0b93ecd32456278bfa442c2c6dbff1686817290224322a7537d",
+        "size": 9797
+      },
+      "cfg_util.mpy": {
+        "sha256": "d2a64ee543c3e3df12bb1e02dc39dec0762f0efd83756253423afaf742e7fc18",
+        "size": 3416
+      },
+      "cfg_util.py": {
+        "sha256": "1dc92c42fa5c5ae1f7efc1aa822610be527d0555bf936a916f773393bb638a3b",
+        "size": 7370
+      },
+      "flow_calibration_master.py": {
+        "sha256": "a60bceb23cbd692e4d839317b2eb028c497ef37bfeb0a6da71c04923d6e4dbc0",
+        "size": 18335
+      },
+      "flow_tool.py": {
+        "sha256": "4485b1f5af53485f3b513c554536e4b9e8cff202c656dd1e771abf444c84a9ef",
+        "size": 16402
+      },
+      "lb_a_ico.bin": {
+        "sha256": "ea4b71cd2000b3b805d67a796c4261a096473bfa93f8fcede6c4ec4b4f528ce6",
+        "size": 76
+      },
+      "lb_a_logo.bin": {
+        "sha256": "b224f6cbca12263895e2cefde5346510b744d8f15113241ed1caaef46ba61ba4",
+        "size": 652
+      },
+      "main.py": {
+        "sha256": "ee090ec95f1fbcd59882e4aeb0cce2f02f71b98461022c85e854e017f9e39d35",
+        "size": 2882
+      },
+      "mpy.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "net_setup.mpy": {
+        "sha256": "a25fb6a0e18c7a27e363e4dc67860090be351f3f60ddf97e03b69377a31afd2e",
+        "size": 2867
+      },
+      "net_setup.py": {
+        "sha256": "88d1f6994420f22d8e3b71da0636fde8d9a99305839eb77a7ea1faa2ff56cbd5",
+        "size": 7713
+      },
+      "net_web.mpy": {
+        "sha256": "aca98296aad64e5418e5972bc5b23f3779368416f92ef8f7c49c9d8d429b05ae",
+        "size": 8182
+      },
+      "net_web.py": {
+        "sha256": "fe4329bad044893162460994659639f4e7cf3b060c619095c2026c2d893b20db",
+        "size": 19197
+      },
+      "pro_milk_dispenser.py": {
+        "sha256": "b7b596e1ca0c6af8a1d2e098e7f4906cabed365420d36b94cb918b930596dff8",
+        "size": 14122
+      },
+      "smart_bottle_manager.py": {
+        "sha256": "95e7bbd398d1467a54b6944363af549ebe078ad6b25783d4e26af622bae80aa1",
+        "size": 12953
+      },
+      "test_flow_simple.py": {
+        "sha256": "d688117286273440f10d90e756987cd26fcd24ff4cf405b6b500268e981d76cf",
+        "size": 1475
+      },
+      "tft_drv.mpy": {
+        "sha256": "0020948fbe9ae83e38a3fbb7c85859835af7f2ef7c0c6eea9263c8f8ba2cac68",
+        "size": 7893
+      },
+      "tft_drv.py": {
+        "sha256": "32704c485aacc7e9f8f53b42f864fac24593ebddd0ece0db6a6515edf1021c24",
+        "size": 19733
+      },
+      "tools/atronox_sync.py": {
+        "sha256": "b907316ddf993fa0b2ea2e15ffd1988bf36f0b41f9427564ea19fc93b017a88d",
+        "size": 14408
+      },
+      "tools/live_blow_test.py": {
+        "sha256": "04bf4d241c6e80b4a54f87420c5e778e5037c22f96d4bc9a6d9059a684976d41",
+        "size": 2520
+      },
+      "tools/serial_tool.py": {
+        "sha256": "cab7532e02c40ff441ed6d96e74fdc53e183409a36a4aca47cbe700e695eb1df",
+        "size": 4781
+      },
+      "tools/test_sensor_auto.py": {
+        "sha256": "7cf8383b945fffe8784416270d06c1acc422cd145ccf4465dd8e51c69bb7357b",
+        "size": 2713
+      },
+      "tools/wifi_deploy.py": {
+        "sha256": "71c75e68a47ca97d4163100f230de286d0bc6b5e28161a48ad341a08b8e85b61",
+        "size": 3621
+      },
+      "ui_a.mpy": {
+        "sha256": "612d387f615d25d06b7195612a7021d53ac01d40033a2b92f70ee89e2d5c03ca",
+        "size": 7264
+      },
+      "ui_a.py": {
+        "sha256": "9cbaee4ef58c10ba8ed01fe899e25205a246bc74e749f155a07fd757c462ab32",
+        "size": 14116
+      },
+      "ui_b.mpy": {
+        "sha256": "5c3b4c75a54457a0ba6b1601f3cf4aed75792c1feabb59dcbaa7702192f50d4f",
+        "size": 4827
+      },
+      "ui_b.py": {
+        "sha256": "4421f7be7163af595e6e048fb3c560304a5a93ebab24b92b5d9ddbe3c274802f",
+        "size": 9589
+      },
+      "ui_c.mpy": {
+        "sha256": "bdbc7244df6cd86cb9598a16bebc52d59b2e419e1ac23829629756eb3659f96f",
+        "size": 1724
+      },
+      "ui_c.py": {
+        "sha256": "44223878b0ff238fbb993ce30f4b31aa7113896718d500ee2bd697bd0540fee6",
+        "size": 2958
+      },
+      "ui_d.mpy": {
+        "sha256": "1900b7f59baeeeaead7315b79b1cdd2fbebbb376a2860617a470df1da1d8d883",
+        "size": 4735
+      },
+      "ui_d.py": {
+        "sha256": "9dce93dd0d8f0344b0cf2e1619b8dcf75662fee819fc70724a7b12c11507f675",
+        "size": 8375
+      },
+      "ui_e.mpy": {
+        "sha256": "c857ea0395660078d86abd1ac2138e4762ebaee8e9eba6f7d7ac5fc047c7fd91",
+        "size": 6883
+      },
+      "ui_e.py": {
+        "sha256": "eb84a099ccc14b9aa4c068677d33299f11769b0d5afde97d20a8927e775d2341",
+        "size": 13654
+      },
+      "ui_screens.mpy": {
+        "sha256": "5894694f0cd49f82d60652466da3d3a5eeeddf1c5d0644d4b8caeca64c2d112f",
+        "size": 11267
+      },
+      "ui_screens.py": {
+        "sha256": "877ac83522b077c475783e1f42f2e9a2a8d1a5224efae7b0c979ddf4a6b9f840",
+        "size": 23667
+      },
+      "ui_set.mpy": {
+        "sha256": "42297a62638e5b9d09fda963de35fc0b1fdc31ca584dcbd8cc37ce1a4dd62584",
+        "size": 3022
+      },
+      "ui_set.py": {
+        "sha256": "61f0955a4636b9818017887ac616f9c4e65f258f9b275cb17613253ca09f72a7",
+        "size": 5627
+      },
+      "ui_w.mpy": {
+        "sha256": "82a730e52d3877d9f9808aff4650bef27c35f7bcdc4fe1d694c0e04ef7732f32",
+        "size": 3951
+      },
+      "ui_w.py": {
+        "sha256": "183b681a469088c9b0733a358c446746423f0ef677a8679ed4be658ccb8e2c1a",
+        "size": 8064
+      }
+    }
+  }
+]

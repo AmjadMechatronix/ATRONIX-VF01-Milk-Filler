@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.up
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
+config.json
+stats.json
+wifi.txt
+upd.txt
+*.log
+*.old
+
+# محلي فقط: سكربتات بناء/فلاش مؤقتة
+scratch/
+
+# ناتج البناء: يُعاد توليده بـ tools/deploy.py --build
+build/

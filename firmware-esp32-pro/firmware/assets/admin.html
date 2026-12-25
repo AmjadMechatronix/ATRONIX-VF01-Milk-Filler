@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATRONIX VF-01 Pro — لوحة التحكم الصناعية</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath fill='%2338bdf8' d='M50 10L36 37L41 44L50 28L58 43L63 36ZM31 48L10 92H22L27 83H22L27 74H52L46 66H30L36 53ZM36 38L32 46L66 92H90L64 38L52 56L57 63L63 54L70 67H61L66 75H75L80 86H71Z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--ac:#0284c7;--ac2:#e0f2fe;--wa:#d97706;--er:#dc2626;--ok:#059669;--bd:#cbd5e1;--in:#f8fafc}
+@media (prefers-color-scheme:dark){:root{--bg:#0a101e;--card:#162034;--tx:#f1f5f9;--mu:#94a3b8;--ac:#38bdf8;--ac2:#0c344e;--ok:#10b981;--bd:#2c3a54;--in:#0f172a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.hd{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd b{font-size:17px}.dot{width:9px;height:9px;border-radius:50%;background:var(--mu)}.dot.on{background:var(--ac)}
+nav{max-width:820px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+nav button{flex:none;background:transparent;color:var(--mu);border:1px solid transparent;border-radius:999px;padding:6px 12px;margin:0;font-size:14px}
+nav button.on{background:var(--ac2);color:var(--ac);border-color:var(--ac)}
+main{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.c.warn{border-color:var(--wa)}.c.err{border-color:var(--er)}
+h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--mu)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.st{background:var(--in);border-radius:10px;padding:8px 10px}.st .k{font-size:12px;color:var(--mu)}.st .v{font-size:18px;font-weight:600}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:9px 10px;font-size:15px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx)}
+input[type=color]{padding:2px;height:38px}input[type=range]{padding:0}
+button{padding:9px 14px;font-size:14px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer;margin-top:10px}
+button.s{background:var(--er)}button.o{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:110px}
+.hint{font-size:13px;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center}th{color:var(--mu);font-weight:500}
+td button{margin:0;padding:4px 9px;font-size:12px}
+.tab{display:none}.tab.on{display:block}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;z-index:9}
+#toast.on{opacity:1}#toast.bad{background:var(--er);color:#fff}
+canvas{background:#000;border-radius:6px;image-rendering:pixelated;max-width:100%}
+.btns span{display:inline-block;min-width:44px;padding:4px 6px;margin:2px;border-radius:6px;background:var(--in);text-align:center;font-size:12px}.btns span.on{background:var(--ac);color:#fff}
+.prog{height:6px;background:var(--in);border-radius:3px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;width:0;background:var(--ac)}
+svg.chart{width:100%;height:170px;background:var(--in);border-radius:10px;border:1px solid var(--bd);margin-top:8px}
+a{color:var(--ac)}
+</style></head><body>
+<header><div class="hd"><span class="dot" id="dot"></span><svg viewBox="0 0 100 100" width="30" height="30" style="flex:none;background:#0f172a;border-radius:8px;padding:3px"><path fill="#38bdf8" d="M44.3 78.4L34.7 78.4L32.1 82.3L29 87.4L24.1 94.7L23.6 96L32.9 95.7L40.2 85.1L44.3 78.9ZM30.6 45.2L6.5 96L18.4 96L23.6 86.9L19.4 85.9L24.3 76.3L51.3 76L45.9 67.8L28.5 67.2L35.2 53ZM35.2 34.6L31.6 43.7L67.4 95.7L93.5 96L64.5 34.3L51.3 54L56.5 61.3L63.7 51.7L70.5 66.5L60.4 67.2L66.1 75.5L75.1 75.8L80.1 87.2L70.7 86.4ZM50 4L36.5 31.5L41.4 39.5L49.7 22.9L57.8 39.2L63 31Z"/></svg><div style="flex:1;line-height:1.2"><b>ATRONIX <span style="color:var(--ac)">VF-01 Pro</span></b><div class="hint" style="font-size:11px;margin:0">مصنع الرؤية الهندسية • v<span id="fwv">-</span></div></div><a href="/" class="hint">الرئيسية</a></div>
+<nav id="nav"></nav></header>
+<main>
+<div id="login" class="c" hidden><h2>تسجيل الدخول</h2>
+<label>رمز الإدارة</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+<button onclick="login()">دخول</button></div>
+
+<div id="secwarn" class="c warn" hidden><h2 style="color:var(--wa)">تنبيه أمان الجهاز</h2>
+<p class="hint" id="secmsg"></p><button class="o" onclick="go('sys')">انتقل لتأمين النظام</button></div>
+
+<div id="cipdue" class="c warn" hidden><h2 style="color:var(--wa)">تذكير نظافة (CIP)</h2>
+<p class="hint">تجاوزت الكمية المعبأة حد التنبيه منذ آخر غسيل. يُنصح بتشغيل دورة CIP الآن.</p></div>
+
+<section class="tab" id="t-st">
+<div class="c err" id="uncal" hidden><h2 style="color:var(--er)">المضخة غير معايرة</h2>
+<p class="hint">افتح تبويب <b>المعايرة</b> واعمل اختبار سرعة بكوب قياس قبل البيع.</p>
+<button onclick="go('cal')">اذهب للمعايرة</button></div>
+<div class="c err" id="sensbad" hidden><h2 style="color:var(--er)">الحساس لا يرسل نبضات</h2>
+<p class="hint">المضخة تعمل لكن عدّاد الحساس 0. افحص: الأحمر 5V، الأسود GND، الأصفر إلى GPIO34 مع مقاومة 10k إلى 3.3V، واتجاه السهم.</p></div>
+<div class="c"><h2>تشغيل المحرك</h2>
+<div class="row"><div><label>السرعة %</label><input id="ms" type="number" min="5" max="100" value="50"></div>
+<div><label>المدة (ثانية)</label><input id="mt" type="number" min="1" max="55" value="5"></div></div>
+<div class="row"><button onclick="motor('fwd')">تشغيل للأمام</button><button class="o" onclick="motor('rev')">للخلف (تفريغ)</button><button class="s" onclick="stopAll()">إيقاف</button></div>
+<div class="prog"><i id="mprog"></i></div><div class="hint" id="minfo"></div></div>
+<div class="c"><h2>الغسيل (CIP)</h2>
+<div class="row"><div><label>المدة (دقيقة)</label><input id="cip_min" type="number" min="1" max="60"></div><div><label>السرعة %</label><input id="cip_spd" type="number" min="20" max="100" step="5"></div></div>
+<div class="row"><button onclick="cipGo(1)">بدء الغسيل</button><button class="o" onclick="cipGo(0)">إيقاف</button></div>
+<div class="hint" id="cipv"></div></div>
+<div class="c"><h2>الحالة الآن</h2><div class="g">
+<div class="st"><div class="k">الحالة</div><div class="v" id="sSt">-</div></div>
+<div class="st"><div class="k">السرعة</div><div class="v" id="sSpd">-</div></div>
+<div class="st"><div class="k">التدفق</div><div class="v" id="sRate">-</div></div>
+<div class="st"><div class="k">الدوران</div><div class="v" id="sRpm">-</div></div>
+<div class="st"><div class="k">النبضات</div><div class="v" id="sP">-</div></div>
+<div class="st"><div class="k">المعبّأ الآن</div><div class="v" id="sMl">-</div></div>
+<div class="st"><div class="k">الخزان</div><div class="v" id="sTank">-</div></div>
+<div class="st"><div class="k">تشغيل المضخة</div><div class="v" id="sHrs">-</div></div>
+<div class="st"><div class="k">الذاكرة الحرة</div><div class="v" id="sMem">-</div></div>
+</div>
+<h3>فحص المكونات</h3>
+<div class="hint">اضغط أزرار الجهاز وحرّك المقاومة؛ يجب أن تتغير القيم هنا.</div>
+<div class="btns" id="btns"></div>
+<div class="hint" id="potv"></div>
+<p class="hint">سلك الحساس الأصفر موصول على <b>GPIO34</b> بمقاومة سحب 10k إلى 3.3V.</p></div>
+<div class="c"><h2>تعبئة تجريبية</h2>
+<div class="row"><div><label>الكمية (ملّي)</label><input id="tq" type="number" value="250"></div>
+<button onclick="testPour()">تشغيل</button><button class="s" onclick="stopAll()">إيقاف</button></div>
+<div class="hint" id="lr"></div></div>
+</section>
+
+<section class="tab" id="t-cal">
+<div class="c"><h2>معايرة كل سرعة</h2>
+<p class="hint">تعمل المضخة بسرعة ثابتة للمدة المحددة. أدخل الكمية الفعلية المقاسة (وعدد الدورات إن وُجد) لبناء منحنى الدقة.</p>
+<div class="row"><div><label>السرعة % (5–100)</label><input id="cs" type="number" min="5" max="100" value="20"></div>
+<div><label>المدة (ثانية)</label><input id="ct" type="number" min="1" max="55" value="10"></div>
+<button onclick="calRun()">تشغيل الاختبار</button></div>
+<div class="prog"><i id="cprog"></i></div>
+<div style="margin-top:8px"><button class="s" style="width:100%;font-size:16px" onclick="stopAll()">إيقاف فوري</button></div>
+<div class="row"><div><label>الكمية الفعلية (ملّي)</label><input id="cml" type="number" step="0.1"></div>
+<div><label>عدد الدورات (اختياري)</label><input id="crev" type="number" step="0.25"></div>
+<button onclick="calSave()">حفظ النقطة</button></div>
+<div class="hint" id="cinfo"></div>
+<h3>منحنى وجدول المعايرة</h3>
+<svg class="chart" id="calchart" viewBox="0 0 360 150"></svg>
+<table><thead><tr><th>السرعة</th><th>ملّي/ث</th><th>ل/د</th><th>د/د</th><th>ملّي/دورة</th><th></th></tr></thead><tbody id="tab"></tbody></table>
+<button class="o" onclick="calDel(0,1)">مسح الجدول</button>
+<h3>حاسبة</h3>
+<div class="row"><div><label>السرعة %</label><input id="qs" type="number" value="20" oninput="rate()"></div><div class="st"><div class="k">النتيجة</div><div class="v" id="qr">-</div></div></div>
+</div>
+<div class="c"><h2>طريقة حساب الكمية</h2>
+<select id="meter"><option value="2">تلقائي: الحساس، وإن لم يقرأ فبالزمن والسرعة</option><option value="1">بالزمن والسرعة فقط</option><option value="0">حساس التدفق فقط</option></select>
+<div class="row"><div><label>نبضات الحساس لكل لتر</label><input id="calk" type="number" step="0.1"></div></div>
+<button onclick="saveSet(['meter','cal_k'])">حفظ</button>
+<h3>تصحيح بعد تعبئة حقيقية</h3>
+<div class="row"><div><label>الكمية الفعلية (ملّي)</label><input id="pact" type="number"></div><button onclick="pourCal()">اعتمد</button></div>
+</div>
+</section>
+
+<section class="tab" id="t-spd">
+<div class="c"><h2>التحكم بالسرعة والفيزياء الصناعية</h2>
+<select id="spd_mode"><option value="0">من المقاومة على الجهاز</option><option value="1">سرعة ثابتة من هنا</option></select>
+<label>السرعة الثابتة: <b id="sfv"></b>%</label><input id="spd_fixed" type="range" min="20" max="100" oninput="sfv.textContent=this.value">
+<div class="row"><div><label>قفل المقاومة (لمنع التغيير العفوي)</label><select id="pot_lock"><option value="0">مفتوحة</option><option value="1">مقفلة</option></select></div>
+<div><label>الإقلاع الناعم Soft-Start (ملّي ث)</label><input id="soft_ms" type="number" min="0" max="600" step="20"></div></div>
+<div class="row"><div><label>فرملة التوقف النشطة IBT-2 (ملّي ث)</label><input id="brake_ms" type="number" min="0" max="150" step="10"></div>
+<div><label>تعويض ضغط الخزان عند الانخفاض %</label><input id="head_k" type="number" min="0" max="30" step="0.5"></div></div>
+<h3>التبطيء قرب النهاية (منع الرغوة)</h3>
+<div class="row"><div><label>يبدأ التبطيء عند %</label><input id="slow_pct" type="number" min="50" max="98"></div>
+<div><label>سرعة التبطيء %</label><input id="slow_spd" type="number" min="10" max="100"></div>
+<div><label>أقل سرعة تبطيء %</label><input id="slow_min" type="number" min="10" max="100"></div></div>
+<button onclick="saveSet(['spd_mode','spd_fixed','pot_lock','soft_ms','brake_ms','head_k','slow_pct','slow_spd','slow_min'])">حفظ</button></div>
+</section>
+
+<section class="tab" id="t-pr">
+<div class="c"><h2>العبوات والأسعار</h2>
+<label>سعر اللتر (0 = سعر يدوي لكل عبوة)</label><input id="l_price" type="number" step="0.01" min="0" oninput="lpPrev()">
+<table><thead><tr><th>#</th><th>الحجم (ملّي)</th><th>السعر</th></tr></thead><tbody id="vp"></tbody></table>
+<label>الفارق الزمني بين الدفعات (ثانية)</label><input id="gap_s" type="number" min="0" max="600">
+<label>العملة</label><select id="cur_key"><option value="cur_yer">ريال يمني</option><option value="cur_sar">ريال سعودي</option><option value="cur_aed">درهم</option><option value="cur_usd">دولار</option></select>
+<button onclick="savePrices()">حفظ</button></div>
+<div class="c"><h2>الخزان</h2>
+<div class="row"><div><label>سعة الخزان (لتر)</label><input id="tank_cap" type="number" step="0.5"></div><div><label>الموجود الآن (لتر)</label><input id="tank_l" type="number" step="0.1"></div></div>
+<button onclick="saveSet(['tank_cap','tank_l'])">حفظ</button></div>
+</section>
+
+<section class="tab" id="t-rep">
+<div class="c"><h2>تقرير الوردية والإنتاج (Z-Report)</h2>
+<div class="g" id="repkpis"></div>
+<h3>توزيع التعبئة حسب الحجم</h3>
+<table><thead><tr><th>الحجم</th><th>العدد</th><th>الإجمالي (لتر)</th></tr></thead><tbody id="reptbl"></tbody></table>
+<div class="row">
+<button onclick="loadRep()">تحديث التقرير</button>
+<button class="o" onclick="dlUrl('/api/adm/csv','atronix_shift.csv')">تصدير CSV (Excel)</button>
+<button class="s" onclick="zClose()">إغلاق وتصفير الوردية</button>
+</div></div>
+<div class="c"><h2>سجل الأحداث والأعطال (Blackbox)</h2>
+<table><thead><tr><th>الوقت</th><th>الحدث</th><th>القيمة</th><th>ملاحظة</th></tr></thead><tbody id="evtbl"></tbody></table>
+</div>
+</section>
+
+<section class="tab" id="t-col">
+<div class="c"><h2>ألوان ومظهر الشاشة</h2>
+<div class="row"><div><label>الثيم الأساسي</label><select id="theme" onchange="saveSet(['theme']).then(loadInfo)"><option value="0">ATRONIX كحلي</option><option value="1">أخضر</option><option value="2">أزرق</option><option value="3">ليلي داكن</option></select></div>
+<div><label>انحناء المقاومة المتغيرة</label><select id="pot_curve" onchange="saveSet(['pot_curve'])"><option value="0">خطية B — بلا تصحيح</option><option value="1">لوغاريتمية A — افرد التدرج</option></select></div><div><label>لغة الإعدادات على الشاشة</label><select id="lang" onchange="saveSet(['lang'])"><option value="0">العربية</option><option value="1">English</option></select></div></div>
+<div class="g" id="cols" style="margin-top:10px"></div>
+<div class="row"><button onclick="saveColors()">تطبيق الألوان</button><button class="o" onclick="resetColors()">رجوع لألوان الثيم</button></div></div>
+</section>
+
+<section class="tab" id="t-txt">
+<div class="c"><h2>نصوص الشاشة الرئيسية</h2>
+<label>اختر النص</label><select id="lk" onchange="lblLoad()"></select>
+<h3>الحالي على الجهاز</h3><canvas id="cv0" height="1" width="1"></canvas>
+<label>النص الجديد</label><input id="lt" dir="rtl" oninput="lblDraw()">
+<div class="row"><div><label>حجم الخط</label><input id="lf" type="range" min="8" max="40" oninput="lblDraw()"></div>
+<div><label>الوزن</label><select id="lw" onchange="lblDraw()"><option value="700">عريض</option><option value="400">عادي</option></select></div>
+<div><label>الارتفاع (بكسل)</label><input id="lh" type="number" min="8" max="60" oninput="lblDraw()"></div></div>
+<h3>المعاينة</h3><canvas id="cv1" height="1" width="1"></canvas>
+<div class="hint" id="lsz"></div>
+<div class="row"><button onclick="lblSave()">حفظ على الجهاز</button><button class="o" onclick="lblReset()">رجوع للنص الأصلي</button></div></div>
+</section>
+
+<section class="tab" id="t-sys">
+<div class="c"><h2>الشبكة ونقطة الوصول الآمنة</h2><div class="hint" id="netv"></div>
+<div class="row"><div><label>اسم نقطة وصول الجهاز (AP SSID)</label><input id="ap_ssid"></div>
+<div><label>كلمة مرور نقطة الجهاز (فارغ = مفتوحة، أو ≥8 أحرف WPA2)</label><input id="ap_pass" type="password"></div></div>
+<div class="row"><div><label>اسم شبكة المحل</label><input id="wssid"></div><div><label>كلمة مرور شبكة المحل</label><input id="wpass" type="password"></div></div>
+<div class="row"><button onclick="saveSet(['ap_ssid','ap_pass'])">حفظ إعدادات نقطة الجهاز</button>
+<button class="o" onclick="wifiSave()">اتصال بشبكة المحل</button>
+<button class="o" onclick="api('/api/wifi_forget',{}).then(()=>toast('سيعود الجهاز لنقطة الوصول'))">نسيان الشبكة</button></div>
+<label>ظهور الموقع عند الاتصال بالماكينة</label><select id="portal" onchange="saveSet(['portal'])"><option value="1">بوابة دخول تلقائية (موصى به)</option><option value="0">شبكة عادية (192.168.4.1)</option></select></div>
+
+<div class="c"><h2>النظام، الحماية، والمنافذ الإضافية</h2>
+<div class="row"><div><label>شاشة التوقف (ثانية، 0=إيقاف)</label><input id="saver_s" type="number" min="0" max="1800"></div>
+<div><label>تنبيه غسيل CIP كل (لتر، 0=إيقاف)</label><input id="cip_int_l" type="number" min="0" max="5000"></div></div>
+<div class="row"><div><label>حماية Watchdog WDT</label><select id="wdt_on"><option value="1">مفعلة (موصى به)</option><option value="0">معطلة</option></select></div>
+<div><label>نغمات الطنّان</label><select id="buz_on"><option value="1">مفعلة</option><option value="0">صامت</option></select></div></div>
+<div class="row"><div><label>رجل الطنّان GPIO (-1=معطل)</label><input id="pin_buz" type="number" min="-1" max="33"></div>
+<div><label>رجل عوامة الخزان GPIO (-1=معطل)</label><input id="pin_float" type="number" min="-1" max="39"></div>
+<div><label>رجل حساس القارورة GPIO (-1=معطل)</label><input id="pin_cup" type="number" min="-1" max="39"></div></div>
+<button onclick="saveSet(['saver_s','cip_int_l','wdt_on','buz_on','pin_buz','pin_float','pin_cup'])">حفظ إعدادات النظام</button></div>
+
+<div class="c"><h2>نسخ احتياطي للإعدادات والمعايرة</h2>
+<div class="row"><button onclick="dlUrl('/api/adm/cfg_export','atronix_profile.json')">تصدير ملف الإعدادات JSON</button>
+<input type="file" id="prof_in" accept=".json"><button class="o" onclick="impProf()">استيراد الإعدادات</button></div></div>
+
+<div class="c"><h2>تحديث البرنامج الآمن (SHA-256 OTA)</h2>
+<p class="hint">ارفع ملفات .mpy أو .html.gz أو .bin. الملفات الحرجة محمية من الحذف الخاطئ.</p>
+<input type="file" id="fu" multiple><div class="prog"><i id="fprog"></i></div><div class="hint" id="finfo"></div>
+<button onclick="upload()">رفع وتثبيت</button>
+<h3>الملفات على الجهاز</h3><table><tbody id="fl"></tbody></table>
+<div class="hint" id="fsv"></div>
+<button class="s" onclick="if(confirm('إعادة تشغيل الجهاز؟'))api('/api/adm/reboot',{}).then(()=>toast('جاري إعادة التشغيل...'))">إعادة تشغيل الجهاز</button></div>
+
+<div class="c"><h2>رمز الإدارة</h2>
+<div class="row"><div><label>الحالي</label><input id="po" type="password" inputmode="numeric"></div><div><label>الجديد (4–8 أرقام)</label><input id="pn" type="password" inputmode="numeric"></div><button onclick="api('/api/pin',{old:po.value,new:pn.value}).then(j=>j.ok?toast('تم تغيير الرمز'):0)">تغيير</button></div></div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+var tok="",S={},I={},cur="st",runEnd=0,runMs=0,mRun=null,isUpd=0;
+try{tok=sessionStorage.getItem("smtok")||""}catch(e){}
+var TABS=[["st","الحالة"],["cal","المعايرة"],["spd","السرعة"],["pr","الأسعار"],["rep","التقارير"],["col","الألوان"],["txt","النصوص"],["sys","النظام"]];
+var CN={bg:"خلفية الشاشة",hdr:"الشريط العلوي",hdr_txt:"نص الشريط العلوي",hdr_pill:"مربعات الشريط",hdr_dim:"خافت",hdr_acc:"أيقونة الشريط",card:"البطاقات",border:"إطار",shadow:"الظل",sel_bg:"المختارة",sel_border:"إطار المختارة",text:"النص",accent:"اللون المميز",muted:"النص الخافت",pill:"المربعات",foot:"الشريط السفلي",milk:"الحليب",milk_hi:"لمعة الحليب"};
+var BN=["رجوع","أعلى","يمين","أسفل","يسار","موافق"];
+function $(i){return document.getElementById(i)}
+function toast(t,bad){var e=$("toast");e.textContent=t;e.className=bad?"on bad":"on";clearTimeout(e._t);e._t=setTimeout(function(){e.className=""},2600)}
+function api(p,b){return fetch(p,{method:b?"POST":"GET",headers:{"Content-Type":"application/json","X-Auth":tok},body:b?JSON.stringify(b):undefined})
+.then(function(r){return r.json().then(function(j){if(r.status==401&&j.auth_required){showLogin(1);throw 0}if(j.error){toast(j.msg||j.error,1)}return j})})
+.catch(function(e){if(e!==0)toast("لا يوجد اتصال بالجهاز",1);throw e})}
+function showLogin(on){$("login").hidden=!on;document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",!on&&t.id=="t-"+cur)})}
+function syncTime(){api("/api/adm/time",{ts:Math.floor(Date.now()/1000)}).catch(function(){})}
+function login(){fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("pin").value})}).then(function(r){return r.json()})
+.then(function(j){if(j.token){tok=j.token;try{sessionStorage.setItem("smtok",tok)}catch(e){}showLogin(0);syncTime();loadInfo();loadRep()}else toast(j.error=="locked"?"مقفل، انتظر "+j.wait+" ث":"رمز غير صحيح",1)})}
+function go(t){cur=t;document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t==t)});showLogin(!tok);try{localStorage.setItem("smtab",t)}catch(e){}if(t=="rep"&&tok)loadRep()}
+TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.t=t[0];b.onclick=function(){go(t[0])};$("nav").appendChild(b)});
+try{cur=localStorage.getItem("smtab")||"st"}catch(e){}
+function f1(v,d){return (+v).toFixed(d==null?1:d)}
+function poll(){if(!tok||isUpd||document.hidden)return;api("/api/status").then(function(s){S=s;$("dot").className="dot on";$("fwv").textContent=s.v;$("uncal").hidden=!!s.calibrated;$("cipdue").hidden=!s.cip_due;
+var sw=[];if(s.default_pin)sw.push("الرمز الافتراضي 4826 لا يزال مفعلاً");if(s.open_ap)sw.push("نقطة الوصول مفتوحة بدون كلمة مرور");
+$("secwarn").hidden=!sw.length;$("secmsg").textContent=sw.join(" • ");
+var running=s.view==8&&s.run_ms>0;$("sensbad").hidden=!(s.view==8&&s.manual_dir>0&&s.run_el>2&&s.pulses==0&&s.meter!=1);
+if(running){var p=Math.min(100,100*s.run_el*1000/s.run_ms);$("mprog").style.width=p+"%";$("minfo").textContent=(s.manual_dir<0?"للخلف":"للأمام")+" — "+f1(s.run_el)+" / "+(s.run_ms/1000)+" ث — نبضات: "+s.pulses}else if(mRun){$("mprog").style.width="100%";$("minfo").textContent="انتهى التشغيل";mRun=null}
+$("sSt").textContent=s.state_txt||"-";if($("cipv"))$("cipv").textContent=s.cip?"الغسيل يعمل منذ "+Math.floor(s.cip_s/60)+" د "+(s.cip_s%60)+" ث":"الغسيل متوقف";$("sSpd").textContent=s.speed+"%"+(s.spd_mode?" (ثابتة)":(s.pot_lock?" (مقفلة)":""));$("sRate").textContent=f1(s.rate_now,2)+" ملّي/ث";
+$("sRpm").textContent=s.rpm_now?f1(s.rpm_now)+" د/د":"غير معاير";$("sP").textContent=s.pulses;$("sMl").textContent=f1(s.filled_ml)+" ملّي";
+$("sTank").textContent=f1(s.tank_l,2)+" / "+s.tank_cap+" ل";$("sHrs").textContent=f1(s.pump_h,2)+" س";$("sMem").textContent=Math.round(s.mem/1024)+" ك.ب";
+if(s.btns)$("btns").innerHTML=s.btns.map(function(b,i){return '<span class="'+(b?"on":"")+'">'+BN[i]+"</span>"}).join("");$("potv").textContent="قراءة المقاومة: "+s.pot_raw+" / 4095";
+var r=s.last_run;$("lr").textContent=r?("آخر تشغيل: "+r.ml+" ملّي، "+f1(r.t,2)+" ث، سرعة "+r.avg_spd+"%، نبضات "+r.p):"";
+if(runEnd){var left=runEnd-Date.now();$("cprog").style.width=Math.min(100,100-100*left/runMs)+"%";if(s.view!=8&&left<runMs-1500){runEnd=0;$("cprog").style.width="100%";$("cinfo").textContent=r&&r.fix?("انتهى: "+f1(r.t,3)+" ث بسرعة "+r.fix+"%. أدخل الكمية."):"";}}
+}).catch(function(){$("dot").className="dot"})}
+function fill(ids){ids.forEach(function(k){var e=$(k);if(e&&I.set&&I.set[k]!=null)e.value=I.set[k]})}
+function loadInfo(){return api("/api/adm/info",{}).then(function(j){I=j;
+fill(["meter","spd_mode","spd_fixed","pot_lock","soft_ms","brake_ms","head_k","slow_pct","slow_spd","slow_min","cur_key","tank_cap","tank_l","theme","lang","pot_curve","l_price","gap_s","cip_min","cip_spd","cip_int_l","portal","ap_ssid","ap_pass","saver_s","wdt_on","buz_on","pin_buz","pin_float","pin_cup"]);
+$("calk").value=j.set.cal_k;$("sfv").textContent=j.set.spd_fixed;
+$("vp").innerHTML=j.set.volumes.map(function(v,i){return "<tr><td>"+(i+1)+'</td><td><input id="v'+i+'" type="number" value="'+v+'"></td><td><input id="p'+i+'" type="number" step="0.01" value="'+j.set.prices[i]+'"></td></tr>'}).join("");lpPrev();
+$("cols").innerHTML=Object.keys(CN).filter(function(k){return j.colors[k]}).map(function(k){return '<div><label>'+CN[k]+(j.custom.indexOf(k)>=0?" ✱":"")+'</label><input type="color" id="c_'+k+'" value="'+j.colors[k]+'" onchange="saveColors()"></div>'}).join("");
+var sel=$("lk"),old=sel.value;sel.innerHTML=j.labels.map(function(l){return '<option value="'+l[0]+'">'+l[0]+(l[3]?" ✱":"")+" ("+l[1]+"×"+l[2]+")</option>"}).join("");if(old)sel.value=old;
+$("fl").innerHTML=j.files.map(function(f){var row=document.createElement("tr");var td1=document.createElement("td");td1.style.textAlign="right";td1.dir="ltr";td1.textContent=f[0];var td2=document.createElement("td");td2.textContent=f[1]>2048?Math.round(f[1]/1024)+" ك.ب":f[1]+" ب";var td3=document.createElement("td");if(f[0].slice(-4)==".bak"){var b1=document.createElement("button");b1.className="o";b1.textContent="استرجاع";b1.onclick=function(){frestore(f[0])};td3.appendChild(b1)}var b2=document.createElement("button");b2.className="o";b2.textContent="حذف";b2.onclick=function(){fdel(f[0])};td3.appendChild(b2);row.appendChild(td1);row.appendChild(td2);row.appendChild(td3);return row.outerHTML}).join("");
+$("fl").querySelectorAll("tr").forEach(function(tr,idx){var fn=j.files[idx][0];var bs=tr.querySelectorAll("button");if(fn.slice(-4)==".bak"){bs[0].onclick=function(){frestore(fn)};bs[1].onclick=function(){fdel(fn)}}else{bs[0].onclick=function(){fdel(fn)}}});
+$("fsv").textContent="المساحة الحرة: "+Math.round(j.fs_free/1024)+" ك.ب";
+$("netv").textContent=j.net.mode=="sta"?("متصل بالشبكة "+j.net.ssid+" — "+j.net.ip+" ("+j.net.rssi+")"):("نقطة الوصول — "+j.net.ip);
+drawTab(j.spd_tab);if(!sel._l){sel._l=1;lblLoad()}})}
+function drawChart(t){var svg=$("calchart");if(!svg)return;if(!t.length){svg.innerHTML='<text x="180" y="78" fill="#94a3b8" font-size="13" text-anchor="middle">أضف نقاط معايرة لعرض المنحنى</text>';return}
+var mx=Math.max(10,Math.max.apply(null,t.map(function(e){return e[1]})));
+var pts=t.map(function(e){var x=28+(e[0]/100)*310,y=130-(e[1]/mx)*108;return[x,y,e[0],e[1]]});
+var path="M "+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" L ");
+var h='<line x1="28" y1="130" x2="342" y2="130" stroke="#64748b" stroke-width="1"/><path d="'+path+'" fill="none" stroke="#38bdf8" stroke-width="2.5"/>';
+pts.forEach(function(p){h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#0ea5e9"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-7).toFixed(1)+'" fill="#94a3b8" font-size="9" text-anchor="middle">'+p[2]+'%:'+f1(p[3],1)+'</text>'});
+svg.innerHTML=h}
+function drawTab(t){drawChart(t);$("tab").innerHTML=t.length?t.map(function(e){var mpr=e[2]>0?f1(e[1]*60/e[2],2):"-";return "<tr><td>"+e[0]+"%</td><td>"+f1(e[1],2)+"</td><td>"+f1(e[1]*60/1000,3)+"</td><td>"+(e[2]>0?f1(e[2]):"-")+"</td><td>"+mpr+'</td><td><button class="o" onclick="calDel('+e[0]+')">حذف</button></td></tr>'}).join(""):'<tr><td colspan="6" class="hint">لا توجد نقاط بعد</td></tr>';rate()}
+function rate(){api("/api/adm/rate",{speed:+$("qs").value}).then(function(j){$("qr").textContent=f1(j.ml_s,2)+" ملّي/ث • "+f1(j.ml_s*60,0)+" ملّي/د"+(j.rpm?" • "+f1(j.rpm)+" د/د":"")}).catch(function(){})}
+function saveSet(keys){if(keys.indexOf("ap_pass")>=0&&$("ap_pass").value&&$("ap_pass").value.length<8){toast("كلمة مرور الواي فاي 8 أحرف على الأقل (أو فارغة)",1);return Promise.resolve()}var b={};keys.forEach(function(k){var e=$(k);if(!e)return;var v=e.value;b[k]=(k=="cur_key"||k=="ap_ssid"||k=="ap_pass")?v:+v});return api("/api/adm/set",b).then(function(j){if(j.ok)toast("تم الحفظ")})}
+function lpPrev(){var l=+$("l_price").value||0;for(var i=0;i<5;i++){var e=$("p"+i);if(!e)continue;e.readOnly=l>0;if(l>0){var x=l*(+$("v"+i).value)/1000;e.value=(l==Math.round(l)&&x>=10)?Math.round(x):Math.round(x*100)/100}}}
+function cipGo(on){(on?saveSet(["cip_min","cip_spd"]):Promise.resolve()).then(function(){return api("/api/cip",{active:on?1:0})}).then(function(j){if(j.ok)toast(on?"بدأ الغسيل":"تم إيقاف الغسيل")}).catch(function(){})}
+function savePrices(){var v=[],p=[];for(var i=0;i<5;i++){v.push(+$("v"+i).value);p.push(+$("p"+i).value)}api("/api/adm/set",{volumes:v,prices:p,cur_key:$("cur_key").value,l_price:+$("l_price").value||0,gap_s:+$("gap_s").value||0}).then(function(j){if(j.ok){toast("تم حفظ الأسعار");loadInfo()}})}
+function testPour(){api("/api/motor",{action:"forward",target_ml:+$("tq").value}).then(function(j){if(j.ok)toast("جاري التعبئة التجريبية")})}
+function motor(d){var s=+$("ms").value,t=+$("mt").value;api("/api/adm/cal_run",{speed:s,secs:t,dir:d}).then(function(j){if(j.ok){mRun={ms:j.ms,at:Date.now(),d:d};toast("يعمل "+(d=="rev"?"للخلف":"للأمام")+" بسرعة "+j.speed+"%")}})}
+function stopAll(){mRun=null;runEnd=0;api("/api/motor",{action:"stop"}).then(function(){toast("تم الإيقاف")})}
+function calRun(){var s=+$("cs").value,t=+$("ct").value;api("/api/adm/cal_run",{speed:s,secs:t}).then(function(j){if(j.ok){runMs=j.ms;runEnd=Date.now()+j.ms;$("cprog").style.width="0";$("cinfo").textContent="يعمل بسرعة "+j.speed+"%...";$("cml").value="";$("crev").value=""}})}
+function calSave(){api("/api/adm/cal_point",{actual_ml:+$("cml").value,revs:+$("crev").value||0}).then(function(j){if(j.ok){toast("حُفظت: "+j.spd+"% = "+f1(j.ml_s,2));$("cinfo").textContent="";drawTab(j.spd_tab)}})}
+function calDel(s,all){if(all&&!confirm("مسح كل نقاط المعايرة؟"))return;api("/api/adm/cal_del",all?{all:1}:{spd:s}).then(function(j){if(j.ok)drawTab(j.spd_tab)})}
+function pourCal(){api("/api/calibrate",{actual_ml:+$("pact").value}).then(function(j){if(j.ok){toast(j.mode=="sensor"?"معايرة الحساس: "+j.cal_k:"تم تصحيح الزمن");loadInfo()}})}
+function saveColors(){var c={};Object.keys(CN).forEach(function(k){var e=$("c_"+k);if(e&&e.value!=I.colors[k])c[k]=e.value});api("/api/adm/colors",{colors:c}).then(function(j){if(j.ok){toast("تم تطبيق الألوان");loadInfo()}})}
+function resetColors(){api("/api/adm/colors",{reset:1}).then(function(j){if(j.ok){toast("رجعت ألوان الثيم");loadInfo()}})}
+function wifiSave(){if(!$("wssid").value)return toast("أدخل اسم الشبكة",1);api("/api/wifi_save",{ssid:$("wssid").value,password:$("wpass").value}).then(function(j){if(j.ok)toast("جاري الاتصال... افتح http://atronix.local أو IP الشاشة")})}
+function loadRep(){return api("/api/adm/report",{}).then(function(j){var s=j.summary||{};
+var k=[["العبوات",s.bottles],["الإيرادات",s.revenue],["الحليب المضاف",f1(s.day_in,1)+" ل"],["المعبّأ",f1(s.poured_l,2)+" ل"],["الخزان الآن",f1(s.tank_l,2)+" ل"],["ساعات المضخة",f1(s.pump_h,2)+" س"],["منذ آخر غسيل",f1(s.cip_l,1)+" ل"]];
+$("repkpis").innerHTML=k.map(function(x){return '<div class="st"><div class="k">'+x[0]+'</div><div class="v">'+x[1]+"</div></div>"}).join("");
+var rows=(s.volumes||[]).map(function(v,i){var c=(s.vol_cnt||[])[i]||0;return "<tr><td>"+v+" ملّي</td><td>"+c+"</td><td>"+f1(c*v/1000,2)+"</td></tr>"});
+rows.push("<tr><td>مخصص</td><td>"+(s.cust_cnt||0)+"</td><td>"+f1((s.cust_ml||0)/1000,2)+"</td></tr>");
+$("reptbl").innerHTML=rows.join("");
+$("evtbl").innerHTML=(j.events||[]).map(function(ev){var dt=ev.ts>1600000000?new Date(ev.ts*1000).toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"numeric"}):(ev.ts+"ث");return "<tr><td>"+dt+"</td><td>"+ev.t+"</td><td>"+ev.v+"</td><td>"+ev.m+"</td></tr>"}).join("")||'<tr><td colspan="4" class="hint">لا توجد أحداث بعد</td></tr>'}).catch(function(){})}
+function zClose(){if(!confirm("إغلاق وتصفير عدادات الوردية؟"))return;api("/api/adm/shift_close",{}).then(function(j){if(j.ok){toast("تم تصفير الوردية وحفظ السجل");loadRep()}})}
+function dlUrl(p,fn){fetch(p,{headers:{"X-Auth":tok}}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;a.click()})}
+function impProf(){var f=$("prof_in").files[0];if(!f)return toast("اختر ملف JSON",1);f.text().then(function(tx){api("/api/adm/cfg_import",{profile:JSON.parse(tx)}).then(function(j){if(j.ok){toast("تم استيراد الإعدادات");loadInfo()}})})}
+var L0=null,L1=null;
+function bits2canvas(cv,w,h,bytes){var rb=(w+7)>>3,sc=3;cv.width=w*sc;cv.height=h*sc;var x=cv.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#fff";
+for(var r=0;r<h;r++)for(var c=0;c<w;c++)if(bytes[r*rb+(c>>3)]&(128>>(c&7)))x.fillRect(c*sc,r*sc,sc,sc)}
+function lblLoad(){var k=$("lk").value;if(!k)return;api("/api/adm/label_get",{key:k}).then(function(j){var b=atob(j.data),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+L0=j;bits2canvas($("cv0"),j.w,j.h,a);$("lh").value=j.h;$("lf").value=Math.max(8,Math.round(j.h*0.8));lblDraw()})}
+function lblDraw(){var t=$("lt").value,h=+$("lh").value||20,fs=+$("lf").value,cv=document.createElement("canvas"),x=cv.getContext("2d");
+if(!t){L1=null;$("cv1").width=1;$("lsz").textContent="";return}
+var font=$("lw").value+" "+fs+'px "Segoe UI",Tahoma,Arial,sans-serif';x.font=font;x.direction="rtl";
+var m=x.measureText(t),asc=m.actualBoundingBoxAscent||fs*.8,dsc=m.actualBoundingBoxDescent||fs*.25,lft=m.actualBoundingBoxLeft||m.width,rgt=m.actualBoundingBoxRight||0;
+var w=Math.ceil(lft+rgt)+2;if(w>470){$("lsz").textContent="النص طويل جداً ("+w+")";L1=null;return}
+cv.width=w;cv.height=h;x.font=font;x.direction="rtl";x.fillStyle="#000";x.fillRect(0,0,w,h);x.fillStyle="#fff";x.textBaseline="alphabetic";
+x.fillText(t,lft+1,Math.round((h-(asc+dsc))/2+asc));var px=x.getImageData(0,0,w,h).data,rb=(w+7)>>3,out=new Uint8Array(rb*h);
+for(var r=0;r<h;r++)for(var c=0;c<w;c++){var i=(r*w+c)*4;if(px[i]+px[i+1]+px[i+2]>360)out[r*rb+(c>>3)]|=128>>(c&7)}
+L1={w:w,h:h,d:out};bits2canvas($("cv1"),w,h,out);$("lsz").textContent=w+"×"+h+" بكسل"}
+function lblSave(){if(!L1)return toast("اكتب النص أولاً",1);var k=$("lk").value,u=L1.d,off=0,CH=600;
+function next(){var end=Math.min(u.length,off+CH),last=end>=u.length;
+api("/api/adm/label_put",{key:k,w:L1.w,h:L1.h,off:off,data:b64(u.subarray(off,end)),done:last?1:0}).then(function(j){if(!j.ok)return;off=end;if(last){toast("تم حفظ النص");loadInfo().then(lblLoad)}else next()})}next()}
+function lblReset(){api("/api/adm/label_reset",{key:$("lk").value}).then(function(j){if(j.ok){toast("رجع النص الأصلي");$("lt").value="";loadInfo().then(lblLoad)}})}
+function b64(u8){var s="";for(var i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
+function sha256Hex(u8){if(window.crypto&&crypto.subtle)return crypto.subtle.digest("SHA-256",u8).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return("0"+b.toString(16)).slice(-2)}).join("")});return Promise.resolve("")}
+function upload(){var fs=$("fu").files;if(!fs.length)return toast("اختر ملفاً",1);isUpd=1;var list=Array.prototype.slice.call(fs),done=0,tot=list.reduce(function(a,f){return a+f.size},0);
+function one(){if(!list.length){isUpd=0;$("finfo").textContent="تم رفع كل الملفات. أعد تشغيل الجهاز لتفعيلها.";toast("اكتمل الرفع");loadInfo();return}
+var f=list.shift();f.arrayBuffer().then(function(buf){var u=new Uint8Array(buf);sha256Hex(u).then(function(hx){var off=0,CH=600;
+function next(){var end=Math.min(u.length,off+CH),last=end>=u.length;$("finfo").textContent="جاري رفع "+f.name+" ...";
+var pld={name:f.name,off:off,data:b64(u.subarray(off,end)),done:last?1:0,size:u.length};if(last&&hx)pld.sha256=hx;
+api("/api/adm/file_put",pld).then(function(j){if(!j.ok){isUpd=0;return}done+=end-off;off=end;$("fprog").style.width=(100*done/tot)+"%";last?one():next()}).catch(function(){isUpd=0})}next()})})}one()}
+function frestore(n){if(confirm("استرجاع النسخة السابقة؟ ثم أعد التشغيل"))api("/api/adm/file_restore",{name:n}).then(function(j){if(j.ok){toast("تم الاسترجاع، أعد تشغيل الجهاز");loadInfo()}})}
+function fdel(n){if(confirm("حذف "+n+"؟"))api("/api/adm/file_del",{name:n}).then(function(j){if(j.ok)loadInfo()})}
+go(cur);if(tok){syncTime();loadInfo().catch(function(){})}setInterval(poll,1000);poll();
+</script></body></html>

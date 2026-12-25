@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MilkFiller")(type "KiCad")(uri "${KIPRJMOD}/MilkFiller.kicad_sym")(options "")(descr "MilkFiller project symbols"))
+)

@@ -1,0 +1,25 @@
+(COPPER SCRAP ONLY; 24x10 mm clear; feed test 130, 160, 190 mm/min)
+(G54, mm, absolute, same copper-side XY zero for the finished board)
+G21
+G90
+G17
+G94
+G54
+G0 Z3.000
+M3 S10000
+G4 P2.0
+G0 X2.000 Y2.000
+G1 Z-0.080 F40
+G1 X22.000 F130
+G0 Z3.000
+G0 X2.000 Y5.000
+G1 Z-0.080 F40
+G1 X22.000 F160
+G0 Z3.000
+G0 X2.000 Y8.000
+G1 Z-0.080 F40
+G1 X22.000 F190
+G0 Z3.000
+G0 Z3.000
+M5
+M30

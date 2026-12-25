@@ -1,0 +1,335 @@
+Info: Processing symbol 'C2:MilkFiller:C2_custom'.
+Info: Processing symbol 'D5:MilkFiller:D5_custom'.
+Info: Processing symbol 'J7:MilkFiller:J7_custom'.
+Info: Processing symbol 'D6:MilkFiller:D6_custom'.
+Info: Processing symbol 'J5:MilkFiller:J5_custom'.
+Info: Processing symbol 'J4:MilkFiller:J4_custom'.
+Info: Processing symbol 'F1:MilkFiller:F1_custom'.
+Info: Processing symbol 'J2:MilkFiller:J2_custom'.
+Info: Processing symbol 'J8:MilkFiller:J8_custom'.
+Info: Processing symbol 'J6:MilkFiller:J6_custom'.
+Info: Processing symbol 'J1:MilkFiller:J1_custom'.
+Info: Processing symbol 'D4:MilkFiller:D4_custom'.
+Info: Processing symbol 'C3:MilkFiller:C3_custom'.
+Info: Processing symbol 'J9:MilkFiller:J9_custom'.
+Info: Processing symbol 'J10:MilkFiller:J10_custom'.
+Info: Processing symbol 'J11:MilkFiller:J11_custom'.
+Info: Processing symbol 'Q1:MilkFiller:Q1_custom'.
+Info: Processing symbol 'Q2:MilkFiller:Q2_custom'.
+Info: Processing symbol 'R1:MilkFiller:R1_custom'.
+Info: Processing symbol 'R2:MilkFiller:R2_custom'.
+Info: Processing symbol 'R3:MilkFiller:R3_custom'.
+Info: Processing symbol 'R4:MilkFiller:R4_custom'.
+Info: Processing symbol 'U2:MilkFiller:U2_custom'.
+Updated C2 unit metadata.
+Added C3 (footprint 'MilkFiller:C3_custom').
+Changed REF** reference designator to C3.
+Updated C3 symbol association from  to /b34bbfbb-c4e0-4445-8a65-4077b65657b8.
+Updated C3 sheetname to '/'.
+Updated C3 sheetfile to 'KV3.kicad_sch'.
+Updated C3 footprint filters to 'C_*'.
+Add net POT.
+Connected C3 pin 1 to POT.
+Connected C3 pin 2 to GND.
+Updated C3 unit metadata.
+Added D4 (footprint 'MilkFiller:D4_custom').
+Changed REF** reference designator to D4.
+Updated D4 symbol association from  to /19c4d3dc-d4d8-4306-9886-5c7687cec5b5.
+Updated D4 sheetname to '/'.
+Updated D4 sheetfile to 'KV3.kicad_sch'.
+Updated D4 footprint filters to 'TO-???* *_Diode_* *SingleDiode* D_*'.
+Add net RAW.
+Connected D4 pin 1 to RAW.
+Connected D4 pin 2 to GND.
+Updated D4 unit metadata.
+Added D5 (footprint 'MilkFiller:D5_custom').
+Changed REF** reference designator to D5.
+Updated D5 symbol association from  to /33dec962-ff45-4712-8b12-cca7cc61222f.
+Updated D5 sheetname to '/'.
+Updated D5 sheetfile to 'KV3.kicad_sch'.
+Updated D5 footprint filters to 'TO-???* *_Diode_* *SingleDiode* D_*'.
+Add net RUN_OUT.
+Connected D5 pin 1 to RUN_OUT.
+Connected D5 pin 2 to RAW.
+Updated D5 unit metadata.
+Added D6 (footprint 'MilkFiller:D6_custom').
+Changed REF** reference designator to D6.
+Updated D6 symbol association from  to /3c463007-a02c-4f7c-a8cc-aea641995ca0.
+Updated D6 sheetname to '/'.
+Updated D6 sheetfile to 'KV3.kicad_sch'.
+Updated D6 footprint filters to 'TO-???* *_Diode_* *SingleDiode* D_*'.
+Add net ALM_OUT.
+Connected D6 pin 1 to ALM_OUT.
+Connected D6 pin 2 to RAW.
+Updated D6 unit metadata.
+Added F1 (footprint 'MilkFiller:F1_custom').
+Changed REF** reference designator to F1.
+Updated F1 symbol association from  to /19816a58-0f4f-467e-8139-7955f3fda950.
+Updated F1 sheetname to '/'.
+Updated F1 sheetfile to 'KV3.kicad_sch'.
+Updated F1 footprint filters to '*polyfuse* *PTC*'.
+Add net VIN.
+Connected F1 pin 1 to VIN.
+Connected F1 pin 2 to RAW.
+Updated F1 unit metadata.
+Added J1 (footprint 'MilkFiller:J1_custom').
+Changed REF** reference designator to J1.
+Updated J1 symbol association from  to /21a3636c-12d9-4a94-a8b1-c1c8b65c4548.
+Updated J1 sheetname to '/'.
+Updated J1 sheetfile to 'KV3.kicad_sch'.
+Updated J1 footprint filters to 'TerminalBlock*:*'.
+Connected J1 pin 1 to GND.
+Connected J1 pin 2 to VIN.
+Updated J1 unit metadata.
+Added J2 (footprint 'MilkFiller:J2_custom').
+Changed REF** reference designator to J2.
+Updated J2 symbol association from  to /fc630916-35c1-4add-bef9-df73d368a6a0.
+Updated J2 sheetname to '/'.
+Updated J2 sheetfile to 'KV3.kicad_sch'.
+Updated J2 footprint filters to 'TerminalBlock*:*'.
+Connected J2 pin 1 to ALM_OUT.
+Connected J2 pin 2 to RAW.
+Updated J2 unit metadata.
+Added J4 (footprint 'MilkFiller:J4_custom').
+Changed REF** reference designator to J4.
+Updated J4 symbol association from  to /838dcd71-b06c-41a5-be57-0c104b663e6a.
+Updated J4 sheetname to '/'.
+Updated J4 sheetfile to 'KV3.kicad_sch'.
+Updated J4 footprint filters to 'TerminalBlock*:*'.
+Add net +3V3.
+Connected J4 pin 1 to +3V3.
+Connected J4 pin 2 to POT.
+Connected J4 pin 3 to GND.
+Updated J4 unit metadata.
+Added J5 (footprint 'MilkFiller:J5_custom').
+Changed REF** reference designator to J5.
+Updated J5 symbol association from  to /6b1736f0-dd5e-4c4a-918d-ae465b3eb741.
+Updated J5 sheetname to '/'.
+Updated J5 sheetfile to 'KV3.kicad_sch'.
+Updated J5 footprint filters to 'Connector*:*_1x??_*'.
+Add net LPWM.
+Connected J5 pin 4 to LPWM.
+Connected J5 pin 6 to +5V.
+Add net RPWM.
+Connected J5 pin 1 to RPWM.
+Add net MOTOR_EN.
+Connected J5 pin 2 to MOTOR_EN.
+Connected J5 pin 5 to GND.
+Connected J5 pin 3 to MOTOR_EN.
+Updated J5 unit metadata.
+Added J6 (footprint 'MilkFiller:J6_custom').
+Changed REF** reference designator to J6.
+Updated J6 symbol association from  to /157c6cfc-1be1-4fcf-8a3a-b3b0db926ae3.
+Updated J6 sheetname to '/'.
+Updated J6 sheetfile to 'KV3.kicad_sch'.
+Updated J6 footprint filters to 'Connector*:*_1x??_*'.
+Connected J6 pin 9 to GND.
+Connected J6 pin 7 to +3V3.
+Add net TFT_CS.
+Connected J6 pin 8 to TFT_CS.
+Add net TFT_DC.
+Connected J6 pin 1 to TFT_DC.
+Add net TFT_RST.
+Connected J6 pin 4 to TFT_RST.
+Add net TFT_MOSI.
+Connected J6 pin 2 to TFT_MOSI.
+Add net TFT_MISO.
+Connected J6 pin 5 to TFT_MISO.
+Connected J6 pin 6 to +3V3.
+Add net TFT_SCK.
+Connected J6 pin 3 to TFT_SCK.
+Updated J6 unit metadata.
+Added J7 (footprint 'MilkFiller:J7_custom').
+Changed REF** reference designator to J7.
+Updated J7 symbol association from  to /33687253-704f-4bde-a687-438590083783.
+Updated J7 sheetname to '/'.
+Updated J7 sheetfile to 'KV3.kicad_sch'.
+Updated J7 footprint filters to 'TerminalBlock*:*'.
+Add net BTN_OK.
+Connected J7 pin 6 to BTN_OK.
+Add net BTN_DOWN.
+Connected J7 pin 4 to BTN_DOWN.
+Connected J7 pin 7 to GND.
+Add net BTN_RIGHT.
+Connected J7 pin 3 to BTN_RIGHT.
+Add net BTN_UP.
+Connected J7 pin 2 to BTN_UP.
+Add net BTN_LEFT.
+Connected J7 pin 1 to BTN_LEFT.
+Add net BTN_BACK.
+Connected J7 pin 5 to BTN_BACK.
+Updated J7 unit metadata.
+Added J8 (footprint 'MilkFiller:J8_custom').
+Changed REF** reference designator to J8.
+Updated J8 symbol association from  to /2bb5602f-6b66-4d5f-a6ad-9903d217c0f1.
+Updated J8 sheetname to '/'.
+Updated J8 sheetfile to 'KV3.kicad_sch'.
+Updated J8 footprint filters to 'TerminalBlock*:*'.
+Connected J8 pin 1 to RUN_OUT.
+Connected J8 pin 2 to RAW.
+Updated J8 unit metadata.
+Added C2 (footprint 'MilkFiller:C2_custom').
+Added J9 (footprint 'MilkFiller:J9_custom').
+Changed REF** reference designator to J9.
+Updated J9 symbol association from  to /cea63cd4-79af-45fa-9bae-e818964d4272.
+Updated J9 sheetname to '/'.
+Updated J9 sheetfile to 'KV3.kicad_sch'.
+Updated J9 footprint filters to 'Connector*:*_1x??_*'.
+Add net ESP_EN.
+Connected J9 pin 1 to ESP_EN.
+Add net IO36_VP.
+Connected J9 pin 2 to IO36_VP.
+Add net IO32.
+Connected J9 pin 6 to IO32.
+Add net IO39_VN.
+Connected J9 pin 3 to IO39_VN.
+Connected J9 pin 4 to POT.
+Add net IO35.
+Connected J9 pin 5 to IO35.
+Updated J9 unit metadata.
+Changed REF** reference designator to C2.
+Added J10 (footprint 'MilkFiller:J10_custom').
+Changed REF** reference designator to J10.
+Updated J10 symbol association from  to /75562f5f-0746-41cb-b4f8-1e526cca6c8a.
+Updated J10 sheetname to '/'.
+Updated J10 sheetfile to 'KV3.kicad_sch'.
+Updated J10 footprint filters to 'Connector*:*_1x??_*'.
+Add net IO12.
+Connected J10 pin 1 to IO12.
+Updated J10 unit metadata.
+Updated C2 symbol association from  to /52da85b4-461b-4b35-b005-bfd19557cc41.
+Added J11 (footprint 'MilkFiller:J11_custom').
+Changed REF** reference designator to J11.
+Updated J11 symbol association from  to /55659ec9-afe2-4aff-a2ac-01ed6e3ba976.
+Updated J11 sheetname to '/'.
+Updated J11 sheetfile to 'KV3.kicad_sch'.
+Updated J11 footprint filters to 'TerminalBlock*:*'.
+Connected J11 pin 2 to GND.
+Connected J11 pin 4 to GND.
+Connected J11 pin 1 to RAW.
+Connected J11 pin 3 to +5V.
+Updated J11 unit metadata.
+Updated C2 sheetname to '/'.
+Added Q1 (footprint 'MilkFiller:Q1_custom').
+Changed REF** reference designator to Q1.
+Updated Q1 symbol association from  to /16199138-3101-42b1-9084-92e6f2ea702b.
+Updated Q1 sheetname to '/'.
+Updated Q1 sheetfile to 'KV3.kicad_sch'.
+Updated Q1 footprint filters to 'TO?220*'.
+Connected Q1 pin 3 to GND.
+Add net GATE_RUN.
+Connected Q1 pin 1 to GATE_RUN.
+Connected Q1 pin 2 to RUN_OUT.
+Updated Q1 unit metadata.
+Updated C2 sheetfile to 'KV3.kicad_sch'.
+Added Q2 (footprint 'MilkFiller:Q2_custom').
+Changed REF** reference designator to Q2.
+Updated Q2 symbol association from  to /f5388211-7110-4e4d-aab3-dd838c55ba1e.
+Updated Q2 sheetname to '/'.
+Updated Q2 sheetfile to 'KV3.kicad_sch'.
+Updated Q2 footprint filters to 'TO?220*'.
+Connected Q2 pin 2 to ALM_OUT.
+Add net GATE_ALM.
+Connected Q2 pin 1 to GATE_ALM.
+Connected Q2 pin 3 to GND.
+Updated Q2 unit metadata.
+Updated C2 footprint filters to 'CP_*'.
+Added R1 (footprint 'MilkFiller:R1_custom').
+Changed REF** reference designator to R1.
+Updated R1 symbol association from  to /4db5190d-92a1-4dd2-b04b-ca47b49241e0.
+Updated R1 sheetname to '/'.
+Updated R1 sheetfile to 'KV3.kicad_sch'.
+Updated R1 footprint filters to 'R_*'.
+Connected R1 pin 2 to GATE_RUN.
+Add net LAMP_RUN.
+Connected R1 pin 1 to LAMP_RUN.
+Updated R1 unit metadata.
+Add net GND.
+Added R2 (footprint 'MilkFiller:R2_custom').
+Changed REF** reference designator to R2.
+Updated R2 symbol association from  to /85851d84-920d-495a-b692-7fb096eeaa46.
+Updated R2 sheetname to '/'.
+Updated R2 sheetfile to 'KV3.kicad_sch'.
+Updated R2 footprint filters to 'R_*'.
+Connected R2 pin 1 to GATE_RUN.
+Connected R2 pin 2 to GND.
+Updated R2 unit metadata.
+Connected C2 pin 2 to GND.
+Added R3 (footprint 'MilkFiller:R3_custom').
+Changed REF** reference designator to R3.
+Updated R3 symbol association from  to /9a951be7-ef8e-4206-a0cd-346054aa325b.
+Updated R3 sheetname to '/'.
+Updated R3 sheetfile to 'KV3.kicad_sch'.
+Updated R3 footprint filters to 'R_*'.
+Add net LAMP_ALM.
+Connected R3 pin 1 to LAMP_ALM.
+Connected R3 pin 2 to GATE_ALM.
+Updated R3 unit metadata.
+Add net +5V.
+Added R4 (footprint 'MilkFiller:R4_custom').
+Changed REF** reference designator to R4.
+Updated R4 symbol association from  to /9a26c51a-5161-4f6e-9f7e-23b22dfe35c8.
+Updated R4 sheetname to '/'.
+Updated R4 sheetfile to 'KV3.kicad_sch'.
+Updated R4 footprint filters to 'R_*'.
+Connected R4 pin 1 to GATE_ALM.
+Connected R4 pin 2 to GND.
+Updated R4 unit metadata.
+Connected C2 pin 1 to +5V.
+Added U2 (footprint 'MilkFiller:U2_custom').
+Changed REF** reference designator to U2.
+Updated U2 symbol association from  to /e94f5da4-0789-4ba8-bf9e-21e192c19329.
+Updated U2 sheetname to '/'.
+Updated U2 sheetfile to 'KV3.kicad_sch'.
+Updated U2 jumper pad groups
+Connected U2 pin T12 to TFT_MOSI.
+Connected U2 pin T10 to BTN_OK.
+Connected U2 pin T9 to BTN_BACK.
+Connected U2 pin B9 to TFT_CS.
+Connected U2 pin B7 to LAMP_RUN.
+Connected U2 pin B14 to LAMP_ALM.
+Connected U2 pin T2 to TFT_MISO.
+Add net unconnected-(U2-RXD-PadT4).
+Connected U2 pin T4 to unconnected-(U2-RXD-PadT4).
+Connected U2 pin T11 to TFT_DC.
+Connected U2 pin B3 to IO39_VN.
+Connected U2 pin B8 to RPWM.
+Add net unconnected-(U2-SD3-PadB16).
+Connected U2 pin B16 to unconnected-(U2-SD3-PadB16).
+Connected U2 pin B5 to IO35.
+Connected U2 pin B18 to +5V.
+Connected U2 pin B13 to GND.
+Connected U2 pin B2 to IO36_VP.
+Add net unconnected-(U2-SD2-PadB15).
+Connected U2 pin B15 to unconnected-(U2-SD2-PadB15).
+Connected U2 pin T14 to TFT_SCK.
+Connected U2 pin B0 to +3V3.
+Add net unconnected-(U2-SD1-PadT16).
+Connected U2 pin T16 to unconnected-(U2-SD1-PadT16).
+Connected U2 pin T8 to BTN_DOWN.
+Connected U2 pin B4 to POT.
+Connected U2 pin B6 to IO32.
+Connected U2 pin T7 to BTN_RIGHT.
+Connected U2 pin B10 to MOTOR_EN.
+Add net unconnected-(U2-0-PadT13).
+Connected U2 pin T13 to unconnected-(U2-0-PadT13).
+Connected U2 pin B1 to ESP_EN.
+Connected U2 pin T6 to GND.
+Connected U2 pin B11 to LPWM.
+Connected U2 pin T15 to TFT_RST.
+Connected U2 pin T0 to GND.
+Connected U2 pin T5 to BTN_UP.
+Add net unconnected-(U2-TXD-PadT3).
+Connected U2 pin T3 to unconnected-(U2-TXD-PadT3).
+Add net unconnected-(U2-CMD-PadB17).
+Connected U2 pin B17 to unconnected-(U2-CMD-PadB17).
+Connected U2 pin B12 to IO12.
+Add net unconnected-(U2-CLK-PadT18).
+Connected U2 pin T18 to unconnected-(U2-CLK-PadT18).
+Connected U2 pin T1 to BTN_LEFT.
+Add net unconnected-(U2-SD0-PadT17).
+Connected U2 pin T17 to unconnected-(U2-SD0-PadT17).
+Updated U2 unit metadata.
+
+
+Info: Total warnings: 0, errors: 0.
